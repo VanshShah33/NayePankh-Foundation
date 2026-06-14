@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm QR Attendance - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-custom p-4 p-md-5 border-0 shadow-lg bg-white rounded-4 text-center">
+                <i class="fa-solid fa-qrcode fa-4x text-primary mb-4 animate-bounce"></i>
+                
+                <h3 class="fw-bold mb-1">Mark Attendance via QR</h3>
+                <p class="text-muted small mb-4">Event: <span class="fw-bold text-dark">{{ event.name }}</span></p>
+
+                {% if action == 'already_completed' %}
+                    <div class="alert alert-info mb-4">
+                        <i class="fa-solid fa-circle-check me-2"></i>You have already completed check-in and check-out logs for this event today.
+                    </div>
+                    <a href="{% url 'dashboard:index' %}" class="btn btn-primary-np rounded-pill px-4 w-100">
+                        Go to Dashboard
+                    </a>
+                {% else %}
+                    <div class="alert alert-light border mb-4 py-3 text-start">
+                        <h6 class="fw-bold text-primary mb-2">Verification details:</h6>
+                        <p class="small mb-1"><b>Volunteer ID:</b> {{ user.volunteer_profile.volunteer_id }}</p>
+                        <p class="small mb-1"><b>Name:</b> {{ user.get_full_name }}</p>
+                        <p class="small mb-0"><b>Date:</b> {% now "Y-m-d" %}</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {% if action == 'check_in' %}
+                            <p class="text-muted small mb-4">Ready to log your arrival? Click below to check-in.</p>
+                            <button type="submit" class="btn btn-success w-100 py-3 rounded-pill">
+                                <i class="fa-solid fa-right-to-bracket me-2"></i>Confirm Check-In
+                            </button>
+                        {% else %}
+                            <p class="text-muted small mb-4">You checked in at <b>{{ attendance.check_in_time|date:"H:i:s" }}</b>. Ready to log your departure?</p>
+                            <button type="submit" class="btn btn-danger w-100 py-3 rounded-pill">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>Confirm Check-Out
+                            </button>
+                        {% endif %}
+                    </form>
+                    
+                    <a href="{% url 'dashboard:index' %}" class="btn btn-outline-secondary w-100 rounded-pill py-3 mt-2">
+                        Cancel Scan
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

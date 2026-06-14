@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block title %}Volunteer Profile - {{ volunteer.user.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-0 text-primary">{{ volunteer.user.get_full_name }}</h2>
+            <p class="text-muted mb-0">Volunteer ID: <b>{{ volunteer.volunteer_id }}</b> | Registered: {{ volunteer.created_at|date:"Y-m-d" }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'volunteers:volunteer_id_card' volunteer.pk %}" class="btn btn-outline-primary rounded-pill"><i class="fa-solid fa-id-card me-1"></i>View ID Card</a>
+            <a href="{% url 'volunteers:volunteer_list' %}" class="btn btn-outline-secondary rounded-pill"><i class="fa-solid fa-arrow-left me-1"></i>Back to Database</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Profile info block -->
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white mb-4">
+                <h4 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-circle-user me-2"></i>Personal Biography</h4>
+                
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Full Name</span>
+                        <p class="fw-bold mb-0">{{ volunteer.user.get_full_name }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Email Address</span>
+                        <p class="fw-bold mb-0">{{ volunteer.user.email }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Mobile Number</span>
+                        <p class="fw-bold mb-0">{{ volunteer.user.profile.phone_number|default:"N/A" }}</p>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="text-muted small">Gender</span>
+                        <p class="fw-bold mb-0">{{ volunteer.get_gender_display }}</p>
+                    </div>
+                    <div class="col-sm-3">
+                        <span class="text-muted small">Date of Birth</span>
+                        <p class="fw-bold mb-0">{{ volunteer.date_of_birth }}</p>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-muted small">Residential Address</span>
+                        <p class="fw-bold mb-0">{{ volunteer.address }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="text-muted small">City</span>
+                        <p class="fw-bold mb-0">{{ volunteer.city }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="text-muted small">State</span>
+                        <p class="fw-bold mb-0">{{ volunteer.state }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <span class="text-muted small">Pincode</span>
+                        <p class="fw-bold mb-0">{{ volunteer.pincode }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qualification and Skills -->
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white mb-4">
+                <h4 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-graduation-cap me-2"></i>Skills & Experience</h4>
+                
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Education background</span>
+                        <p class="fw-bold mb-0">{{ volunteer.education }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Current Occupation</span>
+                        <p class="fw-bold mb-0">{{ volunteer.occupation }}</p>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-muted small">Specialized Skills</span>
+                        <p class="fw-bold mb-0 text-success">{{ volunteer.skills }}</p>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-muted small">Interests & Core Motivations</span>
+                        <p class="fw-bold mb-0">{{ volunteer.interests }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Weekly Availability</span>
+                        <p class="fw-bold mb-0">{{ volunteer.get_availability_display }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Resume Document</span>
+                        <p class="mb-0">
+                            {% if volunteer.resume %}
+                                <a href="{{ volunteer.resume.url }}" class="btn btn-outline-success btn-sm rounded-pill mt-1" download>
+                                    <i class="fa-solid fa-file-arrow-down me-1"></i>Download Resume / CV
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">No resume document uploaded.</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white">
+                <h4 class="fw-bold mb-4 text-danger"><i class="fa-solid fa-kit-medical me-2"></i>Emergency contact</h4>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Contact Person Name</span>
+                        <p class="fw-bold mb-0 text-danger">{{ volunteer.emergency_contact_name }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <span class="text-muted small">Contact Person Number</span>
+                        <p class="fw-bold mb-0 text-danger">{{ volunteer.emergency_contact_number }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Actions panel -->
+        <div class="col-lg-4">
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white mb-4">
+                <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-sliders me-2"></i>Administration Console</h5>
+                
+                <!-- Quick Actions -->
+                <div class="mb-4 d-grid gap-2">
+                    {% if volunteer.status == 'pending' %}
+                        <form action="{% url 'volunteers:approve_volunteer_quick' volunteer.pk %}?next={% url 'volunteers:volunteer_detail' volunteer.pk %}" method="post" class="d-grid">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success rounded-pill py-2"><i class="fa-solid fa-circle-check me-2"></i>Approve & Activate</button>
+                        </form>
+                        <form action="{% url 'volunteers:reject_volunteer_quick' volunteer.pk %}?next={% url 'volunteers:volunteer_detail' volunteer.pk %}" method="post" class="d-grid">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger rounded-pill py-2"><i class="fa-solid fa-circle-xmark me-2"></i>Reject Application</button>
+                        </form>
+                    {% elif volunteer.status == 'active' %}
+                        <form action="{% url 'volunteers:reject_volunteer_quick' volunteer.pk %}?next={% url 'volunteers:volunteer_detail' volunteer.pk %}" method="post" class="d-grid">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger rounded-pill py-2"><i class="fa-solid fa-ban me-2"></i>Deactivate Account</button>
+                        </form>
+                    {% else %}
+                        <form action="{% url 'volunteers:approve_volunteer_quick' volunteer.pk %}?next={% url 'volunteers:volunteer_detail' volunteer.pk %}" method="post" class="d-grid">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success rounded-pill py-2"><i class="fa-solid fa-circle-check me-2"></i>Re-activate Profile</button>
+                        </form>
+                    {% endif %}
+                </div>
+
+                <hr>
+                
+                <!-- Status Change Form -->
+                <form method="post" class="mb-4">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_status" class="form-label small fw-bold">Or Select Status Manually</label>
+                        {{ form.status }}
+                    </div>
+                    <button type="submit" class="btn btn-primary-np w-100 rounded-pill">
+                        <i class="fa-solid fa-save me-1"></i>Save Status
+                    </button>
+                </form>
+
+                <hr>
+
+                <!-- General Metrics -->
+                <div class="my-3">
+                    <h6 class="small fw-bold text-muted mb-2">Campaign Records:</h6>
+                    <p class="small text-dark mb-1">Assigned Events: <b>{{ assigned_events_count }}</b></p>
+                    <p class="small text-dark mb-0">Completed Events: <b>{{ completed_events_count }}</b></p>
+                </div>
+
+                <hr>
+
+                <!-- Delete profile actions -->
+                <form action="{% url 'volunteers:volunteer_delete' volunteer.pk %}" method="post" onsubmit="return confirm('WARNING: Are you absolutely sure you want to permanently delete this volunteer\'s profile and all their records? This action is irreversible.');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger w-100 rounded-pill">
+                        <i class="fa-solid fa-trash-can me-1"></i>Delete Profile
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Profile photo card -->
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white text-center">
+                <h5 class="fw-bold mb-3 text-primary">Profile Photo</h5>
+                {% if volunteer.user.profile.profile_photo %}
+                    <img src="{{ volunteer.user.profile.profile_photo.url }}" class="rounded shadow-sm img-fluid max-width-100" alt="Volunteer Photo" style="max-height: 250px; object-fit: contain;">
+                {% else %}
+                    <div class="bg-light text-muted p-5 rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fa-solid fa-image fa-3x"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}System Settings - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none">Dashboard</a></li>
+<li class="breadcrumb-item active" aria-current="page">System Settings</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-cog me-2"></i>System Settings</h2>
+    <p class="text-muted mb-0">Configure global settings and parameters for the NayePankh Volunteer System.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-custom border-0 shadow-sm bg-white p-4">
+            <form action="{% url 'dashboard:system_settings' %}" method="post">
+                {% csrf_token %}
+                
+                <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="fa-solid fa-building me-2"></i>NGO Profile Info</h5>
+                
+                <div class="mb-3">
+                    <label for="ngo_name" class="form-label small fw-bold">NGO Name</label>
+                    <input type="text" name="ngo_name" id="ngo_name" class="form-control form-control-custom" value="{{ settings.ngo_name }}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="support_email" class="form-label small fw-bold">Support Email Address</label>
+                    <input type="email" name="support_email" id="support_email" class="form-control form-control-custom" value="{{ settings.support_email }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="contact_phone" class="form-label small fw-bold">Contact Phone Number</label>
+                    <input type="text" name="contact_phone" id="contact_phone" class="form-control form-control-custom" value="{{ settings.contact_phone }}" required>
+                </div>
+                
+                <h5 class="fw-bold mb-4 text-primary border-bottom pb-2"><i class="fa-solid fa-clock me-2"></i>Volunteer Service Parameters</h5>
+                
+                <div class="mb-4">
+                    <label for="hours_factor" class="form-label small fw-bold">Attendance Hours Status Factor (multiplier for Present check-ins)</label>
+                    <input type="number" step="0.1" name="hours_factor" id="hours_factor" class="form-control form-control-custom" value="{{ settings.hours_factor }}" required>
+                    <div class="form-text small">Default is 1.0. Applied to the total hours calculated from event start/end timings.</div>
+                </div>
+                
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-primary-np rounded-pill px-5">
+                        <i class="fa-solid fa-floppy-disk me-1"></i>Save Settings
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

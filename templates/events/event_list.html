@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Events & Drives - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="position-relative overflow-hidden bg-light pb-5">
+    <!-- Premium Header Section -->
+    <section class="position-relative z-1 mb-5" style="background: linear-gradient(180deg, var(--np-dark) 0%, #111827 100%); padding-top: 90px; padding-bottom: 130px;">
+        <div class="container position-relative z-1 text-center reveal-element">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1.5 mb-3 fw-bold text-uppercase tracking-wide" style="font-family: var(--font-heading); font-size: 0.8rem; box-shadow: 0 4px 12px rgba(95, 82, 238, 0.25);">Take Action</span>
+            <h1 class="display-4 fw-extrabold text-white mb-3" style="font-family: var(--font-heading); letter-spacing: -1.5px;">Campaigns & Drives</h1>
+            <p class="lead text-white opacity-75 col-lg-7 mx-auto mb-0" style="font-size: 1.15rem; line-height: 1.7;">
+                Discover and participate in active social welfare initiatives. Every hand makes a difference. Find your next opportunity below.
+            </p>
+        </div>
+    </section>
+
+    <div class="container position-relative z-1" style="margin-top: -90px;">
+        <!-- Filters & Search Form (Floating Glass Card) -->
+        <div class="card card-custom p-4 p-md-5 mb-5 border-0 shadow-lg bg-white rounded-4 reveal-element">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 border-bottom pb-3">
+                <h4 class="fw-bold mb-0 text-dark">Find Opportunities</h4>
+                {% if user.is_authenticated and user.profile.role in 'super_admin,ngo_admin' or user.is_superuser %}
+                    <a href="{% url 'events:event_create' %}" class="btn btn-primary-np rounded-pill px-4 py-2 shadow-sm pulse-btn">
+                        <i class="fa-solid fa-calendar-plus me-2"></i>Create New Event
+                    </a>
+                {% endif %}
+            </div>
+            
+            <!-- Interactive Category Tag Filters -->
+            <div class="mb-4">
+                <span class="d-block small fw-bold text-muted text-uppercase tracking-wide mb-2">Filter by Category</span>
+                <div class="d-flex flex-wrap gap-2" id="categoryPillContainer">
+                    <button type="button" class="category-pill btn btn-sm rounded-pill px-3 py-2 border-0 fw-semibold active" data-category="">
+                        <i class="fa-solid fa-globe me-1"></i> All Categories
+                    </button>
+                    {% for cat_code, cat_name in categories %}
+                        <button type="button" class="category-pill btn btn-sm rounded-pill px-3 py-2 border-0 fw-semibold bg-light text-muted" data-category="{{ cat_code }}">
+                            {% if cat_code == 'education' or 'edu' in cat_code %}
+                                <i class="fa-solid fa-book me-1 text-primary"></i>
+                            {% elif cat_code == 'nutrition' or 'nut' in cat_code or 'food' in cat_code %}
+                                <i class="fa-solid fa-bowl-food me-1 text-success"></i>
+                            {% elif 'env' in cat_code or 'tree' in cat_code %}
+                                <i class="fa-solid fa-tree me-1 text-success"></i>
+                            {% elif 'health' in cat_code or 'medical' in cat_code %}
+                                <i class="fa-solid fa-notes-medical me-1 text-danger"></i>
+                            {% else %}
+                                <i class="fa-solid fa-hand-holding-heart me-1 text-warning"></i>
+                            {% endif %}
+                            {{ cat_name }}
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <form method="get" id="searchForm" class="row g-3">
+                <div class="col-lg-5 col-md-6">
+                    <label for="search" class="form-label small fw-bold text-muted text-uppercase tracking-wide">Search Campaigns</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 border" style="border-radius: 12px 0 0 12px;"><i class="fa-solid fa-magnifying-glass text-primary"></i></span>
+                        <input type="text" name="search" id="search" class="form-control form-control-custom border-start-0 ps-0 border" placeholder="Search by name, location..." value="{{ search_query }}" style="border-radius: 0 12px 12px 0; background-color: var(--np-light);">
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-3">
+                    <label for="category" class="form-label small fw-bold text-muted text-uppercase tracking-wide">Category Select</label>
+                    <select name="category" id="category" class="form-select form-control-custom border" style="background-color: var(--np-light);">
+                        <option value="">All Categories</option>
+                        {% for cat_code, cat_name in categories %}
+                            <option value="{{ cat_code }}" {% if category_filter == cat_code %}selected{% endif %}>{{ cat_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-3">
+                    <label for="status" class="form-label small fw-bold text-muted text-uppercase tracking-wide">Status</label>
+                    <select name="status" id="status" class="form-select form-control-custom border" style="background-color: var(--np-light);">
+                        <option value="">All Statuses</option>
+                        <option value="upcoming" {% if status_filter == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                        <option value="ongoing" {% if status_filter == 'ongoing' %}selected{% endif %}>Ongoing</option>
+                        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+                        <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-12 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary-np w-100 py-3 rounded-pill fw-bold">
+                        Search <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Events Cards Grid -->
+        <div class="row g-4">
+            {% for event in events %}
+                <div class="col-lg-4 col-md-6 reveal-element">
+                    <div class="card card-custom h-100 border-0 shadow-sm bg-white hover-grow overflow-hidden rounded-4 d-flex flex-column">
+                        <div class="position-relative">
+                            {% if event.banner %}
+                                <img src="{{ event.banner.url }}" class="card-img-top" alt="{{ event.name }}" style="height: 220px; object-fit: cover;">
+                            {% else %}
+                                <!-- Fallback NayePankh Volunteer Campaign Image -->
+                                <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1284,fit=crop/YKbL494Mv8Ip3qgy/1-YD0yJ4erqEIN3ZWV.jpeg" class="card-img-top" alt="{{ event.name }}" style="height: 220px; object-fit: cover;">
+                            {% endif %}
+                            
+                            <div class="position-absolute top-0 start-0 w-100 p-3 d-flex justify-content-between align-items-start z-3">
+                                <span class="badge bg-white text-dark shadow-sm px-3 py-2 rounded-pill fw-bold">{{ event.get_category_display }}</span>
+                                <span class="badge badge-{{ event.status }} px-3 py-2 rounded-pill shadow-sm fw-bold">
+                                    {{ event.get_status_display }}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="card-title fw-bold text-dark mb-2">{{ event.name }}</h4>
+                            <p class="text-muted small mb-4" style="line-height: 1.6; height: 60px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;">{{ event.description }}</p>
+                            
+                            <div class="bg-light rounded-3 p-3 mb-4 mt-auto">
+                                <div class="row g-2 text-dark small fw-medium">
+                                    <div class="col-12 mb-2"><i class="fa-solid fa-calendar text-primary me-2 w-15px text-center"></i>{{ event.date|date:"F d, Y" }}</div>
+                                    <div class="col-12"><i class="fa-solid fa-location-dot text-primary me-2 w-15px text-center"></i>{{ event.location }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'events:event_detail' event.pk %}" class="btn btn-outline-primary flex-grow-1 rounded-pill py-2.5 fw-bold transition-all" style="font-size: 0.9rem;">View Details</a>
+                                <button type="button" class="btn btn-light rounded-circle shadow-sm d-flex align-items-center justify-content-center share-btn" style="width: 44px; height: 44px;" data-url="{{ request.scheme }}://{{ request.get_host }}{% url 'events:event_detail' event.pk %}" title="Share Campaign">
+                                    <i class="fa-solid fa-share-nodes text-primary"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5 my-5 reveal-element">
+                    <div class="p-5 border-0 rounded-4 bg-white shadow-sm d-inline-block" style="max-width: 500px;">
+                        <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                            <i class="fa-solid fa-calendar-xmark fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3 text-dark">No Campaigns Found</h4>
+                        <p class="text-muted mb-0">We couldn't find any drives matching your current filters. Try adjusting your search criteria or check back later!</p>
+                        <a href="{% url 'events:event_list' %}" class="btn btn-primary-np rounded-pill px-4 mt-4 py-2">Clear Filters</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if events.has_other_pages %}
+            <nav aria-label="Campaign pagination" class="mt-5 pt-4 reveal-element">
+                <ul class="pagination justify-content-center border-0">
+                    {% if events.has_previous %}
+                        <li class="page-item me-2">
+                            <a class="page-link rounded-circle d-flex align-items-center justify-content-center shadow-sm" href="?page={{ events.previous_page_number }}&search={{ search_query }}&category={{ category_filter }}&status={{ status_filter }}" aria-label="Previous" style="width: 45px; height: 45px;">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for num in events.paginator.page_range %}
+                        <li class="page-item mx-1 {% if events.number == num %}active{% endif %}">
+                            <a class="page-link rounded-circle d-flex align-items-center justify-content-center shadow-sm" href="?page={{ num }}&search={{ search_query }}&category={{ category_filter }}&status={{ status_filter }}" style="width: 45px; height: 45px; {% if events.number == num %}background-color: var(--np-primary); border-color: var(--np-primary);{% endif %}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {% if events.has_next %}
+                        <li class="page-item ms-2">
+                            <a class="page-link rounded-circle d-flex align-items-center justify-content-center shadow-sm" href="?page={{ events.next_page_number }}&search={{ search_query }}&category={{ category_filter }}&status={{ status_filter }}" aria-label="Next" style="width: 45px; height: 45px;">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Category pill click handler
+    const categorySelect = document.getElementById("category");
+    const searchForm = document.getElementById("searchForm");
+    const categoryPills = document.querySelectorAll(".category-pill");
+    
+    // Set initial active pill based on the current dropdown value
+    const currentCategory = categorySelect.value;
+    categoryPills.forEach(pill => {
+        if (pill.getAttribute("data-category") === currentCategory) {
+            pill.classList.add("active");
+            pill.classList.remove("bg-light", "text-muted");
+            pill.classList.add("bg-primary-subtle", "text-primary");
+        } else {
+            pill.classList.remove("active", "bg-primary-subtle", "text-primary");
+            pill.classList.add("bg-light", "text-muted");
+        }
+    });
+
+    categoryPills.forEach(pill => {
+        pill.addEventListener("click", function () {
+            const categoryValue = this.getAttribute("data-category");
+            categorySelect.value = categoryValue;
+            searchForm.submit();
+        });
+    });
+
+    // Share button clipboard copy logic
+    const shareButtons = document.querySelectorAll(".share-btn");
+    shareButtons.forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = this.getAttribute("data-url");
+            navigator.clipboard.writeText(url).then(() => {
+                const icon = this.querySelector("i");
+                icon.className = "fa-solid fa-check text-success";
+                
+                // Show a brief Toast indicator if possible, or simple alert
+                const tooltip = document.createElement("div");
+                tooltip.innerText = "Link Copied!";
+                tooltip.style.position = "absolute";
+                tooltip.style.background = "var(--np-dark)";
+                tooltip.style.color = "#fff";
+                tooltip.style.padding = "4px 8px";
+                tooltip.style.borderRadius = "6px";
+                tooltip.style.fontSize = "0.75rem";
+                tooltip.style.top = "-30px";
+                tooltip.style.left = "50%";
+                tooltip.style.transform = "translateX(-50%)";
+                tooltip.style.zIndex = "100";
+                tooltip.style.whiteSpace = "nowrap";
+                tooltip.style.transition = "opacity 0.2s";
+                
+                this.style.position = "relative";
+                this.appendChild(tooltip);
+                
+                setTimeout(() => {
+                    tooltip.style.opacity = "0";
+                    setTimeout(() => { tooltip.remove(); }, 200);
+                    icon.className = "fa-solid fa-share-nodes text-primary";
+                }, 1500);
+            }).catch(err => {
+                console.error("Clipboard copy failed: ", err);
+            });
+        });
+    });
+
+    // Custom CSS injection for category pill styling
+    const styles = `
+        .category-pill {
+            transition: all 0.2s ease-in-out !important;
+        }
+        .category-pill:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05) !important;
+            background-color: var(--np-primary-light) !important;
+            color: var(--np-primary) !important;
+        }
+    `;
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = styles;
+    document.head.appendChild(styleSheet);
+});
+</script>
+{% endblock %}

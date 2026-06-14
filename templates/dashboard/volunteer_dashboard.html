@@ -1,0 +1,285 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block title %}Volunteer Workspace - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="container-fluid px-0">
+    <!-- 1. Header Profile & Completeness Card -->
+    <div class="row g-4 mb-4 align-items-center bg-white p-4 rounded-4 border shadow-sm mx-0">
+        <div class="col-md-2 text-center text-md-start">
+            {% if user.profile.profile_photo %}
+                <img src="{{ user.profile.profile_photo.url }}" class="sidebar-avatar" style="width: 90px; height: 90px;" alt="{{ user.get_full_name }}">
+            {% else %}
+                <div class="sidebar-avatar-placeholder" style="width: 90px; height: 90px;">
+                    <i class="fa-solid fa-user fa-2x"></i>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="col-md-6 text-center text-md-start">
+            <span class="badge {% if volunteer.status == 'active' %}badge-active{% elif volunteer.status == 'pending' %}badge-pending{% else %}badge-inactive{% endif %} px-3 py-1 mb-2">
+                {{ volunteer.get_status_display }}
+            </span>
+            <h3 class="fw-bold mb-1 text-dark" style="font-family: var(--font-heading);">{{ user.get_full_name|default:user.username }}</h3>
+            <p class="text-muted small mb-3">Volunteer ID: <span class="fw-bold text-primary">{{ volunteer.volunteer_id }}</span></p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+                <a href="{% url 'volunteers:my_profile' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3"><i class="fa-solid fa-user-gear me-1"></i>Edit Profile</a>
+                <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="fa-solid fa-lock me-1"></i>Change Password</a>
+            </div>
+        </div>
+        
+        <!-- Profile Completion Score -->
+        <div class="col-md-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small fw-bold text-muted text-uppercase tracking-wider">Profile Completion</span>
+                <span class="fw-bold text-teal" style="color: var(--np-primary);">{{ completion_pct }}%</span>
+            </div>
+            <div class="progress mb-2" style="height: 8px; border-radius: 4px; background-color: var(--np-gray-light);">
+                <div class="progress-bar" role="progressbar" style="width: {{ completion_pct }}%; background-color: var(--np-primary);" aria-valuenow="{{ completion_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <p class="text-muted small mb-0" style="font-size: 0.75rem; line-height: 1.4;">Complete your educational details, commas-separated skills, and upload your resume to unlock full portal features.</p>
+        </div>
+    </div>
+
+    {% if volunteer.status == 'active' %}
+        <!-- 2. Gamification & Reputation Row -->
+        <div class="row g-4 mb-4">
+            <!-- Conic Score Ring -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-dashboard p-4 text-center h-100">
+                    <h6 class="small fw-bold text-muted text-uppercase tracking-wider mb-4">Reputation Score</h6>
+                    <div class="reputation-score-ring mb-3" style="--score: {{ volunteer.reputation_score|default:100|floatformat:0 }}">
+                        <span class="reputation-score-text">{{ volunteer.reputation_score|default:100|floatformat:0 }}%</span>
+                    </div>
+                    <span class="fw-bold text-dark d-block mb-1">Reliability Rating</span>
+                    <p class="text-muted small mb-0" style="font-size: 0.78rem;">Calculated based on your attendance rate across registered drives.</p>
+                </div>
+            </div>
+            
+            <!-- XP & Tier points -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-dashboard p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h6 class="small fw-bold text-muted text-uppercase tracking-wider mb-3">Points & Level</h6>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="bg-primary-light text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-crown fa-lg" style="color: var(--np-primary);"></i>
+                            </div>
+                            <div>
+                                <span class="badge rounded-pill px-3 py-1 fw-bold mb-1" style="background-color: {{ volunteer.reputation_tier_color }}15; color: {{ volunteer.reputation_tier_color }};">
+                                    {{ volunteer.reputation_tier }} Tier
+                                </span>
+                                <h4 class="fw-extrabold text-dark mb-0" style="font-family: var(--font-stats);">{{ volunteer.reputation_points }} XP</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <hr class="my-2 border-light">
+                        <span class="small text-muted d-block" style="font-size: 0.78rem;">Earn 50 XP per drive, 10 XP per service hour, and 100 XP per completed registration.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total stats -->
+            <div class="col-lg-4 col-md-12">
+                <div class="card card-dashboard p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h6 class="small fw-bold text-muted text-uppercase tracking-wider mb-3">Summary Metrics</h6>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <span class="text-muted small d-block mb-1">Total Drives</span>
+                                <h3 class="fw-bold text-dark mb-0 stat-number-manrope">{{ events_joined }}</h3>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-muted small d-block mb-1">Service Hours</span>
+                                <h3 class="fw-bold text-dark mb-0 stat-number-manrope">{{ total_hours|floatformat:1 }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <hr class="my-2 border-light">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="small text-muted">Certificates Earned:</span>
+                            <span class="badge bg-success text-white px-2.5 py-1 rounded-pill fw-bold">{{ certificates_earned }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Dynamic Achievement Badges -->
+        <div class="card card-dashboard mb-4">
+            <div class="card-header-custom bg-white border-bottom py-3">
+                <h6 class="small fw-bold text-muted text-uppercase tracking-wider mb-0"><i class="fa-solid fa-medal me-2 text-warning" style="color: var(--np-accent) !important;"></i>Achievement Badges</h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    {% for badge in volunteer.achievement_badges %}
+                        <div class="col-md-4 col-sm-6">
+                            <div class="badge-achievement-card">
+                                <div class="badge-achievement-icon {{ badge.color }}">
+                                    <i class="fa-solid {{ badge.icon }}"></i>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">{{ badge.name }}</h6>
+                                <p class="text-muted small mb-0" style="font-size: 0.75rem; line-height: 1.3;">{{ badge.description }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Split Panel (Left Registrations/Certificates, Right QR Code & Notice Board) -->
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <!-- Event Registrations Tabs -->
+                <div class="card card-dashboard mb-4">
+                    <div class="card-header-custom bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-clock-rotate-left me-2 text-teal" style="color: var(--np-primary);"></i>Campaign Registrations</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="nav nav-tabs px-3 pt-3" id="eventTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active fw-bold small" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming" type="button" role="tab" aria-controls="upcoming" aria-selected="true">Upcoming Drives</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link fw-bold small" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button" role="tab" aria-controls="past" aria-selected="false">Completed Campaigns</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3" id="eventTabsContent">
+                            <!-- Upcoming Drives -->
+                            <div class="tab-pane fade show active" id="upcoming" role="tabpanel" aria-labelledby="upcoming-tab">
+                                {% for reg in upcoming_applied %}
+                                    <div class="p-3 mb-3 border rounded-3 bg-light d-flex justify-content-between align-items-center flex-wrap g-3 border-light">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 text-dark">{{ reg.event.name }}</h6>
+                                            <p class="text-muted small mb-0"><i class="fa-solid fa-calendar text-teal me-1.5" style="color: var(--np-primary);"></i>{{ reg.event.date|date:"F d, Y" }} | <i class="fa-solid fa-location-dot text-teal me-1.5" style="color: var(--np-primary);"></i>{{ reg.event.location }}</p>
+                                        </div>
+                                        <div>
+                                            <span class="badge badge-{% if reg.status == 'assigned' %}assigned{% elif reg.status == 'pending' %}pending{% else %}cancelled{% endif %} px-3 py-1">
+                                                {{ reg.get_status_display }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <div class="text-center py-5 text-muted small">
+                                        <i class="fa-regular fa-calendar-xmark fa-2x opacity-50 mb-2.5"></i>
+                                        <p class="mb-0">You have no upcoming drive registrations. <a href="{% url 'events:event_list' %}" class="fw-bold text-primary text-decoration-none">Browse Active Campaigns</a>.</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            
+                            <!-- Completed Campaigns -->
+                            <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab">
+                                {% for reg in completed_applied %}
+                                    <div class="p-3 mb-3 border rounded-3 bg-light d-flex justify-content-between align-items-center flex-wrap g-3 border-light">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 text-dark">{{ reg.event.name }}</h6>
+                                            <p class="text-muted small mb-0"><i class="fa-solid fa-calendar text-teal me-1.5" style="color: var(--np-primary);"></i>{{ reg.event.date|date:"F d, Y" }} | <i class="fa-solid fa-check-double text-teal me-1.5" style="color: var(--np-primary);"></i>Completed</p>
+                                        </div>
+                                        <div>
+                                            {% if reg.feedback %}
+                                                <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold" style="font-size: 0.72rem;">Feedback Submitted</span>
+                                            {% else %}
+                                                <a href="{% url 'events:event_detail' reg.event.pk %}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Submit Feedback</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <div class="text-center py-5 text-muted small">
+                                        <i class="fa-solid fa-clipboard-question fa-2x opacity-50 mb-2.5"></i>
+                                        <p class="mb-0">No completed campaigns listed yet.</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificates List -->
+                <div class="card card-dashboard">
+                    <div class="card-header-custom bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-award me-2 text-teal" style="color: var(--np-primary);"></i>Downloadable Certificates</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            {% for cert in my_certificates %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4 border-light">
+                                    <div>
+                                        <h6 class="fw-bold mb-1 text-dark">{{ cert.event.name }}</h6>
+                                        <p class="text-muted small mb-0">Code: <span class="fw-semibold">{{ cert.certificate_number }}</span> | Issued: {{ cert.issue_date }}</p>
+                                    </div>
+                                    <a href="{% url 'certificates:download_certificate' cert.pk %}" class="btn btn-outline-teal btn-sm rounded-pill px-3" style="color: var(--np-primary); border-color: var(--np-primary);"><i class="fa-solid fa-download me-1"></i>PDF</a>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-center py-5 text-muted small px-4">
+                                    <i class="fa-solid fa-file-invoice fa-2x opacity-50 mb-2.5"></i>
+                                    <p class="mb-0">You will receive downloadable certificates here once issued by the NGO admin.</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (Digital Card & Notices) -->
+            <div class="col-lg-4">
+                <!-- QR Attendance Card -->
+                <div class="card card-dashboard mb-4 overflow-hidden border border-light shadow-sm">
+                    <div class="text-white p-3.5 d-flex align-items-center justify-content-between" style="background: linear-gradient(135deg, var(--np-primary) 0%, var(--np-secondary) 100%);">
+                        <div class="d-flex align-items-center">
+                            <img src="{% static 'images/logo_clean.png' %}" alt="Logo" style="height: 22px; width: auto;" class="me-2 filter-white">
+                            <span class="fw-bold small tracking-wider" style="font-family: var(--font-heading); font-size: 0.8rem;">NAYEPANKH</span>
+                        </div>
+                        <span class="badge bg-white text-dark small fw-bold" style="font-size: 0.65rem;">VOLUNTEER</span>
+                    </div>
+                    <div class="p-4 text-center bg-white">
+                        <div class="mb-3">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data={{ volunteer.volunteer_id }}" class="p-2 border rounded bg-light shadow-sm" alt="Check-in QR" style="width: 120px; height: 120px;">
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1" style="font-size: 1.05rem;">{{ user.get_full_name }}</h5>
+                        <p class="text-muted small mb-3">ID: <span class="fw-bold text-primary">{{ volunteer.volunteer_id }}</span></p>
+                        <hr class="my-3 border-light">
+                        <a href="{% url 'volunteers:my_id_card' %}" class="btn btn-primary-np btn-sm w-100 rounded-pill"><i class="fa-solid fa-expand me-1"></i>Open Full ID Card</a>
+                    </div>
+                </div>
+
+                <!-- Notice Board -->
+                <div class="card card-dashboard">
+                    <div class="card-header-custom bg-white border-bottom py-3">
+                        <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-bullhorn me-2 text-teal" style="color: var(--np-primary);"></i>Notice Board</h5>
+                    </div>
+                    <div class="card-body p-3">
+                        {% for notice in announcements %}
+                            <div class="mb-3 pb-3 border-bottom last-border-0 border-light">
+                                <h6 class="fw-bold text-teal mb-1" style="color: var(--np-primary); font-size: 0.9rem;">{{ notice.title }}</h6>
+                                <span class="text-muted small d-block mb-2" style="font-size: 0.72rem;"><i class="fa-solid fa-clock me-1"></i>{{ notice.created_at|date:"M d, Y" }}</span>
+                                <p class="small text-muted mb-0" style="line-height: 1.5; font-size: 0.82rem;">{{ notice.content|linebreaksbr }}</p>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted small text-center py-4">No recent notices published.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- 5. Pending Warning Banner -->
+        <div class="card card-dashboard p-5 text-center">
+            <i class="fa-solid fa-user-clock fa-4x text-warning mb-4 animate-pulse"></i>
+            <h4 class="fw-bold text-dark mb-3">Verification Pending</h4>
+            <p class="text-muted col-lg-10 mx-auto small mb-4" style="line-height: 1.6;">
+                Your volunteer registration profile is currently under review by the NayePankh Foundation administration. Once approved, you will receive a confirmation email and gain full access to active event registries, digital check-in cards, and official certification.
+            </p>
+            <div class="alert alert-warning-subtle text-warning border border-warning-subtle rounded-4 p-3.5 col-lg-10 mx-auto mb-0" style="background-color: #fffaf0;">
+                <p class="small mb-0 fw-medium"><i class="fa-solid fa-info-circle me-1.5"></i> If your profile is pending, please make sure your details (education, skills, occupation) are completed inside the profile edit tab.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

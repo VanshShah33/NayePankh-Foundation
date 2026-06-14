@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Volunteer Registration - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 position-relative overflow-hidden">
+    <!-- Background Blobs -->
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <div class="container py-4">
+        <!-- Title and Introduction -->
+        <div class="text-center mb-5 reveal-element">
+            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1.5 mb-3 fw-bold uppercase">Join the Movement</span>
+            <h2 class="fw-bold mb-2 text-gradient">Volunteer Registration</h2>
+            <p class="text-muted col-lg-7 mx-auto">Become a part of the NayePankh family and use your skills to make a real-world difference.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Premium Info Card -->
+            <div class="col-lg-4 d-none d-lg-block reveal-element">
+                <div class="position-sticky" style="top: 100px;">
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-lg text-white rounded-4 h-100" style="background: linear-gradient(135deg, var(--np-primary) 0%, #3a2fd0 100%);">
+                        <h3 class="fw-bold mb-3">Why Volunteer With Us?</h3>
+                        <p class="small opacity-80 mb-4">By volunteering with NayePankh Foundation, you contribute to direct grassroots initiatives that transform lives across India.</p>
+                        
+                        <div class="d-flex flex-column gap-4 mb-5">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-graduation-cap fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Free Education Drives</h6>
+                                    <span class="small opacity-75">Teaching slum children</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-bowl-rice fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Food Distributions</h6>
+                                    <span class="small opacity-75">Nutritious meal drives</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-white bg-opacity-20 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-award fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">Verified Certificates</h6>
+                                    <span class="small opacity-75">Build your professional profile</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="bg-white bg-opacity-20 my-4">
+                        <div class="text-center">
+                            <img src="{% static 'images/logo_clean.png' %}" alt="Logo" class="img-fluid" style="height: 55px; width: auto; filter: brightness(0) invert(1);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Registration Form Cards -->
+            <div class="col-lg-8">
+                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Section 1: Account Credentials -->
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4 mb-4 reveal-element">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-user-lock me-2 text-primary"></i>1. Account Information</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_username" class="form-label small fw-bold">Username <span class="text-danger">*</span></label>
+                                {{ user_form.username }}
+                                <div class="form-text small text-muted">Used to sign in.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label small fw-bold">Email Address <span class="text-danger">*</span></label>
+                                {{ user_form.email }}
+                                <div class="form-text small text-muted">For verification & status updates.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_first_name" class="form-label small fw-bold">First Name <span class="text-danger">*</span></label>
+                                {{ user_form.first_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_last_name" class="form-label small fw-bold">Last Name <span class="text-danger">*</span></label>
+                                {{ user_form.last_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_password" class="form-label small fw-bold">Password <span class="text-danger">*</span></label>
+                                {{ user_form.password }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Personal Profile Details -->
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4 mb-4 reveal-element">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-address-card me-2 text-primary"></i>2. Personal Details</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_phone_number" class="form-label small fw-bold">Mobile Number <span class="text-danger">*</span></label>
+                                {{ profile_form.phone_number }}
+                            </div>
+                            <div class="col-md-3">
+                                <label for="id_gender" class="form-label small fw-bold">Gender <span class="text-danger">*</span></label>
+                                {{ volunteer_form.gender }}
+                            </div>
+                            <div class="col-md-3">
+                                <label for="id_date_of_birth" class="form-label small fw-bold">Date of Birth <span class="text-danger">*</span></label>
+                                {{ volunteer_form.date_of_birth }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_profile_photo" class="form-label small fw-bold">Profile Photo</label>
+                                {{ profile_form.profile_photo }}
+                                <div class="form-text small text-muted">Square image preferred (Max 5MB).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Location Details -->
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4 mb-4 reveal-element">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-map-location-dot me-2 text-primary"></i>3. Address & Location</h4>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="id_address" class="form-label small fw-bold">Address <span class="text-danger">*</span></label>
+                                {{ volunteer_form.address }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_city" class="form-label small fw-bold">City <span class="text-danger">*</span></label>
+                                {{ volunteer_form.city }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_state" class="form-label small fw-bold">State <span class="text-danger">*</span></label>
+                                {{ volunteer_form.state }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_pincode" class="form-label small fw-bold">Pincode <span class="text-danger">*</span></label>
+                                {{ volunteer_form.pincode }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Skills, Availability & Resume -->
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4 mb-4 reveal-element">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-clipboard-list me-2 text-primary"></i>4. Skills, Education & Experience</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_education" class="form-label small fw-bold">Education Qualification <span class="text-danger">*</span></label>
+                                {{ volunteer_form.education }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_occupation" class="form-label small fw-bold">Current Occupation <span class="text-danger">*</span></label>
+                                {{ volunteer_form.occupation }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_skills" class="form-label small fw-bold">Skills <span class="text-danger">*</span></label>
+                                {{ volunteer_form.skills }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_interests" class="form-label small fw-bold">Interests / Motivation <span class="text-danger">*</span></label>
+                                {{ volunteer_form.interests }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_availability" class="form-label small fw-bold">Time Availability <span class="text-danger">*</span></label>
+                                {{ volunteer_form.availability }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_resume" class="form-label small fw-bold">Resume / CV Upload</label>
+                                {{ volunteer_form.resume }}
+                                <div class="form-text small text-muted">Only PDF, DOC, or DOCX formats accepted (Max 5MB).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Emergency Contacts -->
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4 mb-5 reveal-element">
+                        <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-kit-medical me-2 text-primary"></i>5. Emergency Contact</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_emergency_contact_name" class="form-label small fw-bold">Contact Person Name <span class="text-danger">*</span></label>
+                                {{ volunteer_form.emergency_contact_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_emergency_contact_number" class="form-label small fw-bold">Contact Person Number <span class="text-danger">*</span></label>
+                                {{ volunteer_form.emergency_contact_number }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center reveal-element mb-5">
+                        <button type="submit" class="btn btn-secondary-np w-100 py-3 rounded-pill text-decoration-none shadow">
+                            <i class="fa-solid fa-user-plus me-2"></i>Register Account
+                        </button>
+                        <p class="small text-muted mt-3 mb-0">Already have an account? <a href="{% url 'accounts:login' %}" class="fw-bold text-decoration-none text-primary">Sign In here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

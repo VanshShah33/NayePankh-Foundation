@@ -1,0 +1,124 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Bulk Issue Certificates - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none">Dashboard</a></li>
+<li class="breadcrumb-item"><a href="{% url 'certificates:certificate_list' %}" class="text-decoration-none">Certificates</a></li>
+<li class="breadcrumb-item active" aria-current="page">Bulk Issue</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-mail-bulk me-2"></i>Bulk Issue Certificates</h2>
+    <p class="text-muted mb-0">Select a campaign to view eligible volunteers and issue certificates in bulk.</p>
+</div>
+
+<!-- Select Campaign Card -->
+<div class="card card-custom p-4 mb-4 border-0 shadow-sm bg-white">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-9">
+            <label for="event" class="form-label small fw-bold">Choose Completed Campaign</label>
+            <select name="event" id="event" class="form-select">
+                <option value="">-- Select Event --</option>
+                {% for evt in events %}
+                    <option value="{{ evt.id }}" {% if selected_event.id == evt.id %}selected{% endif %}>{{ evt.name }} ({{ evt.date }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary-np w-100 rounded-pill"><i class="fa-solid fa-users-gear me-1"></i>Fetch Volunteers</button>
+        </div>
+    </form>
+</div>
+
+<!-- Volunteers List -->
+{% if selected_event %}
+    <div class="card card-custom border-0 shadow-sm bg-white overflow-hidden">
+        <div class="card-header-custom bg-light border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0 text-dark">Eligible Volunteers for: <b>{{ selected_event.name }}</b></h5>
+            <span class="badge bg-primary">{{ volunteers_data|length }} Eligible</span>
+        </div>
+        <form action="{% url 'certificates:bulk_certificate' %}" method="post" onsubmit="return validateSelection();">
+            {% csrf_token %}
+            <input type="hidden" name="event_id" value="{{ selected_event.id }}">
+            
+            <div class="card-body p-0">
+                {% if volunteers_data %}
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4" style="width: 50px;">
+                                        <div class="form-check m-0">
+                                            <input type="checkbox" id="selectAll" class="form-check-input" onclick="toggleAll(this);">
+                                        </div>
+                                    </th>
+                                    <th>Volunteer ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Campaign Status</th>
+                                    <th class="pe-4">Profile Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for reg in volunteers_data %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="form-check m-0">
+                                                <input type="checkbox" name="volunteer_ids" value="{{ reg.volunteer.pk }}" class="form-check-input volunteer-checkbox">
+                                            </div>
+                                        </td>
+                                        <td class="fw-bold text-dark">{{ reg.volunteer.volunteer_profile.volunteer_id }}</td>
+                                        <td>{{ reg.volunteer.get_full_name|default:reg.volunteer.username }}</td>
+                                        <td>{{ reg.volunteer.email }}</td>
+                                        <td><span class="badge badge-completed">Completed</span></td>
+                                        <td class="pe-4"><span class="badge badge-active">Active</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="fa-solid fa-user-slash fa-3x mb-3" style="opacity: 0.3;"></i>
+                        <p class="mb-0">No volunteers are currently eligible for certificates in this campaign (must be registered, status marked 'completed', and have no existing certificate).</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            {% if volunteers_data %}
+                <div class="card-footer bg-light p-3 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary-np rounded-pill px-5">
+                        <i class="fa-solid fa-award me-1"></i>Issue Certificates to Selected
+                    </button>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+{% endif %}
+
+<script>
+    function toggleAll(master) {
+        var checkboxes = document.getElementsByClassName('volunteer-checkbox');
+        for (var i = 0; i < checkboxes.length; i++) {
+            checkboxes[i].checked = master.checked;
+        }
+    }
+
+    function validateSelection() {
+        var checkboxes = document.getElementsByClassName('volunteer-checkbox');
+        var checkedCount = 0;
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                checkedCount++;
+            }
+        }
+        if (checkedCount === 0) {
+            alert("Please select at least one volunteer to issue certificates.");
+            return false;
+        }
+        return confirm("Are you sure you want to issue certificates to " + checkedCount + " volunteer(s)?");
+    }
+</script>
+{% endblock %}

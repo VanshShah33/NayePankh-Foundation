@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white rounded-4">
+                <h3 class="fw-bold mb-4 text-primary text-center">{{ title }}</h3>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="id_name" class="form-label small fw-bold">Event Name</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="col-12">
+                            <label for="id_description" class="form-label small fw-bold">Description</label>
+                            {{ form.description }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_category" class="form-label small fw-bold">Category</label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_date" class="form-label small fw-bold">Event Date</label>
+                            {{ form.date }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_start_time" class="form-label small fw-bold">Start Time</label>
+                            {{ form.start_time }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_end_time" class="form-label small fw-bold">End Time</label>
+                            {{ form.end_time }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_location" class="form-label small fw-bold">Location (City)</label>
+                            {{ form.location }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_required_volunteers" class="form-label small fw-bold">Required Volunteers</label>
+                            {{ form.required_volunteers }}
+                        </div>
+                        <div class="col-12">
+                            <label for="id_address" class="form-label small fw-bold">Detailed Address</label>
+                            {{ form.address }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_banner" class="form-label small fw-bold">Event Banner Image</label>
+                            {{ form.banner }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_organizer_name" class="form-label small fw-bold">Organizer Name</label>
+                            {{ form.organizer_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_status" class="form-label small fw-bold">Event Status</label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary-np w-100 py-3 rounded-pill">
+                            <i class="fa-solid fa-save me-1"></i>Save Event
+                        </button>
+                        <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary w-100 py-3 rounded-pill">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

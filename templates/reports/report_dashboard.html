@@ -1,0 +1,152 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block title %}Report Center - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none text-muted">Dashboard</a></li>
+<li class="breadcrumb-item active text-dark" aria-current="page">Report Center</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="container-fluid px-0">
+    <!-- Header Block -->
+    <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom flex-wrap gap-3" style="border-bottom-color: rgba(226,232,240,0.6) !important;">
+        <div>
+            <h2 class="fw-bold mb-1 text-dark" style="font-family: var(--font-heading); letter-spacing: -1.2px; font-size: 1.85rem;">NGO Report Center</h2>
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">Generate, customize, and export registry, attendance, and campaign drive data reports.</p>
+        </div>
+        <div>
+            <a href="{% url 'dashboard:index' %}" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold" style="font-size: 0.88rem; transition: var(--transition-smooth); border-color: var(--np-gray-light);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Configuration Filters Panel -->
+        <div class="col-lg-5">
+            <div class="card card-dashboard p-4 border-light shadow-sm h-100 bg-white">
+                <h5 class="fw-bold mb-3 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem; color: var(--np-primary) !important;"><i class="fa-solid fa-gears me-2"></i>Filter Configurations</h5>
+                <p class="text-muted small mb-4">Select the filters below to apply parameters to your exports on the right side.</p>
+                
+                <form id="reportForm" method="get" action="{% url 'reports:export_report' %}">
+                    <!-- Date Range -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Date Range</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="date" name="start_date" id="start_date" class="form-control form-control-custom" placeholder="Start Date">
+                            </div>
+                            <div class="col-6">
+                                <input type="date" name="end_date" id="end_date" class="form-control form-control-custom" placeholder="End Date">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Filter -->
+                    <div class="mb-3">
+                        <label for="event" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Campaign Event</label>
+                        <select name="event" id="event" class="form-select form-control-custom">
+                            <option value="">-- All Conducted Events --</option>
+                            {% for evt in events %}
+                                <option value="{{ evt.pk }}">{{ evt.name }} ({{ evt.date }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Volunteer Filter -->
+                    <div class="mb-3">
+                        <label for="volunteer" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Volunteer Profile</label>
+                        <select name="volunteer" id="volunteer" class="form-select form-control-custom">
+                            <option value="">-- All Active Members --</option>
+                            {% for vol in volunteers %}
+                                <option value="{{ vol.user.pk }}">{{ vol.user.get_full_name }} ({{ vol.volunteer_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Attendance Status -->
+                    <div class="mb-4">
+                        <label for="attendance_status" class="form-label small fw-bold text-muted text-uppercase tracking-wider">Attendance Status</label>
+                        <select name="attendance_status" id="attendance_status" class="form-select form-control-custom">
+                            <option value="">-- All Logged Statuses --</option>
+                            <option value="present">Present Only</option>
+                            <option value="absent">Absent Only</option>
+                            <option value="half_day">Half Day Only</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Export Action Panels -->
+        <div class="col-lg-7">
+            <div class="card card-dashboard p-4 border-light shadow-sm bg-white h-100">
+                <h5 class="fw-bold mb-4 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem; color: var(--np-primary) !important;"><i class="fa-solid fa-file-arrow-down me-2"></i>Select Export Template</h5>
+                
+                <div class="row g-4">
+                    <!-- Volunteer Registry Report -->
+                    <div class="col-md-12 p-3 border rounded-4 bg-light d-flex justify-content-between align-items-center flex-wrap g-3 border-light">
+                        <div class="ps-2">
+                            <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.95rem;"><i class="fa-solid fa-users text-teal me-2" style="color: var(--np-primary);"></i>Volunteer Registry Summary</h6>
+                            <p class="text-muted small mb-0">General lists containing volunteer skills, locations, and verification status.</p>
+                        </div>
+                        <div class="d-flex gap-1.5 pe-2">
+                            <button onclick="triggerExport('volunteer', 'csv');" class="btn btn-outline-teal btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: var(--np-primary); color: var(--np-primary);"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+                            <button onclick="triggerExport('volunteer', 'excel');" class="btn btn-outline-success btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #10b981; color: #10b981;"><i class="fa-solid fa-file-excel me-1"></i>Excel</button>
+                            <button onclick="triggerExport('volunteer', 'pdf');" class="btn btn-outline-danger btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #ef4444; color: #ef4444;"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Logs Report -->
+                    <div class="col-md-12 p-3 border rounded-4 bg-light d-flex justify-content-between align-items-center flex-wrap g-3 border-light">
+                        <div class="ps-2">
+                            <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.95rem;"><i class="fa-solid fa-clipboard-user text-teal me-2" style="color: var(--np-primary);"></i>Attendance Check-In Logs</h6>
+                            <p class="text-muted small mb-0">Record lists of check-in, check-out dates, hours, and QR scan verifications.</p>
+                        </div>
+                        <div class="d-flex gap-1.5 pe-2">
+                            <button onclick="triggerExport('attendance', 'csv');" class="btn btn-outline-teal btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: var(--np-primary); color: var(--np-primary);"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+                            <button onclick="triggerExport('attendance', 'excel');" class="btn btn-outline-success btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #10b981; color: #10b981;"><i class="fa-solid fa-file-excel me-1"></i>Excel</button>
+                            <button onclick="triggerExport('attendance', 'pdf');" class="btn btn-outline-danger btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #ef4444; color: #ef4444;"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Events Report -->
+                    <div class="col-md-12 p-3 border rounded-4 bg-light d-flex justify-content-between align-items-center flex-wrap g-3 border-light">
+                        <div class="ps-2">
+                            <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.95rem;"><i class="fa-solid fa-calendar-check text-teal me-2" style="color: var(--np-primary);"></i>Campaign Events Summary</h6>
+                            <p class="text-muted small mb-0">Aggregated results showing required capacities, completed statuses, and drive counts.</p>
+                        </div>
+                        <div class="d-flex gap-1.5 pe-2">
+                            <button onclick="triggerExport('event', 'csv');" class="btn btn-outline-teal btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: var(--np-primary); color: var(--np-primary);"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+                            <button onclick="triggerExport('event', 'excel');" class="btn btn-outline-success btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #10b981; color: #10b981;"><i class="fa-solid fa-file-excel me-1"></i>Excel</button>
+                            <button onclick="triggerExport('event', 'pdf');" class="btn btn-outline-danger btn-sm rounded-pill px-3" style="font-size: 0.78rem; border-color: #ef4444; color: #ef4444;"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function triggerExport(type, format) {
+        const startDate = document.getElementById('start_date').value;
+        const endDate = document.getElementById('end_date').value;
+        const event = document.getElementById('event').value;
+        const volunteer = document.getElementById('volunteer').value;
+        const status = document.getElementById('attendance_status').value;
+        
+        let url = `{% url 'reports:export_report' %}?report_type=${type}&format=${format}`;
+        
+        if(startDate) url += `&start_date=${startDate}`;
+        if(endDate) url += `&end_date=${endDate}`;
+        if(event) url += `&event=${event}`;
+        if(volunteer) url += `&volunteer=${volunteer}`;
+        if(status) url += `&attendance_status=${status}`;
+        
+        window.location.href = url;
+    }
+</script>
+{% endblock %}

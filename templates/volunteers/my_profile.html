@@ -1,0 +1,305 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}My Profile - NayePankh Foundation{% endblock %}
+
+{% block extra_head %}
+<style>
+    .profile-tab-btn {
+        border: none !important;
+        background: transparent !important;
+        color: #64748b !important;
+        font-weight: 700 !important;
+        font-size: 0.88rem !important;
+        padding: 10px 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.25s ease !important;
+        margin-right: 8px !important;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .profile-tab-btn:hover {
+        color: var(--np-primary) !important;
+        background-color: rgba(95, 82, 238, 0.05) !important;
+    }
+    .profile-tab-btn.active {
+        color: var(--np-primary) !important;
+        background-color: rgba(95, 82, 238, 0.1) !important;
+    }
+    .info-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 4px;
+    }
+    .info-value {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 0;
+    }
+    .info-block {
+        background-color: #f8fafc;
+        border-radius: 12px;
+        padding: 14px 18px;
+        border: 1px solid rgba(226, 232, 240, 0.6);
+        height: 100%;
+        transition: all 0.2s ease;
+    }
+    .info-block:hover {
+        background-color: #f1f5f9;
+        border-color: rgba(203, 213, 225, 0.8);
+    }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none text-muted">Dashboard</a></li>
+<li class="breadcrumb-item active text-dark" aria-current="page">My Profile</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-5 pb-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3" style="border-bottom-color: rgba(226,232,240,0.8) !important;">
+    <div>
+        <h2 class="fw-bold mb-1 text-dark" style="font-family: var(--font-heading); letter-spacing: -1px; font-size: 1.8rem;">My Profile</h2>
+        <p class="text-muted mb-0" style="font-size: 0.95rem;">View your registration status, personal details, and profile completeness.</p>
+    </div>
+    <a href="{% url 'volunteers:my_profile_edit' %}" class="btn btn-primary-np rounded-pill px-4 py-2.5 shadow-sm d-inline-flex align-items-center gap-1.5" style="font-size: 0.9rem;">
+        <i class="fa-solid fa-user-pen"></i> Edit Profile
+    </a>
+</div>
+
+<div class="row g-4">
+    <!-- Profile Left Card (Badge/ID) -->
+    <div class="col-lg-4">
+        <div class="card card-dashboard p-4 text-center mb-4">
+            <div class="mb-4">
+                {% if user.profile.profile_photo %}
+                    <img src="{{ user.profile.profile_photo.url }}" class="rounded-circle border border-4 border-white shadow" style="width: 130px; height: 130px; object-fit: cover;" alt="Avatar">
+                {% else %}
+                    <div class="rounded-circle bg-primary-light text-primary d-inline-flex align-items-center justify-content-center border border-4 border-white shadow" style="width: 130px; height: 130px;">
+                        <i class="fa-solid fa-user fa-4x"></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <h4 class="fw-bold mb-1 text-dark" style="font-family: var(--font-heading);">{{ user.get_full_name }}</h4>
+            <p class="text-muted small mb-3">Username: <b>{{ user.username }}</b></p>
+            
+            <div class="mb-2">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 px-3 py-1.5 rounded-pill mb-2 d-inline-block fw-bold" style="font-family: monospace; letter-spacing: 0.5px;">{{ volunteer.volunteer_id }}</span>
+                <div>
+                    <span class="badge {% if volunteer.status == 'active' %}bg-success-subtle text-success border border-success-subtle{% elif volunteer.status == 'pending' %}bg-warning-subtle text-warning border border-warning-subtle{% else %}bg-secondary-subtle text-secondary border border-secondary-subtle{% endif %} px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.72rem; letter-spacing: 0.3px;">
+                        {{ volunteer.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="text-start small text-muted mt-4 pt-3 border-top" style="border-top: 1px solid rgba(226,232,240,0.6) !important;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="text-muted small"><i class="fa-solid fa-calendar-alt text-primary me-2"></i>Joined</span>
+                    <span class="text-dark fw-bold">{{ volunteer.created_at|date:"Y-m-d" }}</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="text-muted small"><i class="fa-solid fa-right-to-bracket text-primary me-2"></i>Last Login</span>
+                    <span class="text-dark fw-bold">{{ user.last_login|date:"Y-m-d H:i" }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion Card -->
+        <div class="card card-dashboard p-4 text-center">
+            <h6 class="fw-bold text-dark mb-2" style="font-size: 0.92rem;">Profile Completeness</h6>
+            <div class="progress mb-2" style="height: 10px; border-radius: 5px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ completion_pct }}%;" aria-valuenow="{{ completion_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <span class="fw-bold text-success" style="font-size: 0.9rem;">{{ completion_pct }}% Completed</span>
+            <p class="text-muted small mt-2 mb-0" style="line-height: 1.5;">Fill in all fields and upload a resume/photo to achieve 100% completion!</p>
+        </div>
+    </div>
+
+    <!-- Profile Right Tabs -->
+    <div class="col-lg-8">
+        <div class="card card-dashboard p-4">
+            <!-- Tabs Headers -->
+            <ul class="nav nav-tabs border-bottom mb-4 flex-nowrap overflow-auto pb-1" id="profileTabs" role="tablist" style="border-bottom-color: rgba(226,232,240,0.8) !important;">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link profile-tab-btn active text-nowrap" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab" aria-controls="personal" aria-selected="true">
+                        <i class="fa-solid fa-circle-info text-primary"></i> Personal Info
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link profile-tab-btn text-nowrap" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">
+                        <i class="fa-solid fa-address-book text-success"></i> Contact & Address
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link profile-tab-btn text-nowrap" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button" role="tab" aria-controls="skills" aria-selected="false">
+                        <i class="fa-solid fa-graduation-cap text-warning"></i> Skills & Interests
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link profile-tab-btn text-nowrap" id="emergency-tab" data-bs-toggle="tab" data-bs-target="#emergency" type="button" role="tab" aria-controls="emergency" aria-selected="false">
+                        <i class="fa-solid fa-truck-medical text-danger"></i> Emergency
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link profile-tab-btn text-nowrap" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents" type="button" role="tab" aria-controls="documents" aria-selected="false">
+                        <i class="fa-solid fa-file-invoice text-info"></i> Documents
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tabs Content -->
+            <div class="tab-content mt-2" id="profileTabsContent">
+                <!-- Personal Info Tab -->
+                <div class="tab-pane fade show active" id="personal" role="tabpanel" aria-labelledby="personal-tab">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">First Name</span>
+                                <p class="info-value">{{ user.first_name }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Last Name</span>
+                                <p class="info-value">{{ user.last_name }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Gender</span>
+                                <p class="info-value">{{ volunteer.get_gender_display }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Date of Birth</span>
+                                <p class="info-value">{{ volunteer.date_of_birth }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Education</span>
+                                <p class="info-value">{{ volunteer.education }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Occupation</span>
+                                <p class="info-value">{{ volunteer.occupation }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Tab -->
+                <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Email Address</span>
+                                <p class="info-value text-truncate" style="max-width: 100%;">{{ user.email }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Phone Number</span>
+                                <p class="info-value">{{ user.profile.phone_number }}</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-block">
+                                <span class="info-label">Address</span>
+                                <p class="info-value">{{ volunteer.address }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">City</span>
+                                <p class="info-value">{{ volunteer.city }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">State</span>
+                                <p class="info-value">{{ volunteer.state }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Pincode</span>
+                                <p class="info-value">{{ volunteer.pincode }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Tab -->
+                <div class="tab-pane fade" id="skills" role="tabpanel" aria-labelledby="skills-tab">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="info-block">
+                                <span class="info-label">Skills</span>
+                                <p class="info-value text-primary">{{ volunteer.skills }}</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-block">
+                                <span class="info-label">Interests</span>
+                                <p class="info-value">{{ volunteer.interests }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Availability</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 mt-1 rounded-pill fw-bold" style="font-size: 0.72rem; letter-spacing: 0.3px;">{{ volunteer.get_availability_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Tab -->
+                <div class="tab-pane fade" id="emergency" role="tabpanel" aria-labelledby="emergency-tab">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Emergency Contact Name</span>
+                                <p class="info-value">{{ volunteer.emergency_contact_name }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Emergency Contact Number</span>
+                                <p class="info-value">{{ volunteer.emergency_contact_number }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Tab -->
+                <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="info-block">
+                                <span class="info-label">Resume File</span>
+                                {% if volunteer.resume %}
+                                    <a href="{{ volunteer.resume.url }}" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill mt-2 py-2 px-3 fw-bold d-inline-flex align-items-center gap-1.5" style="font-size: 0.82rem;">
+                                        <i class="fa-solid fa-file-pdf"></i> Download Resume PDF
+                                    </a>
+                                {% else %}
+                                    <span class="text-danger small fw-bold d-block mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>No Resume uploaded yet.</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify Your Email - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg p-4 bg-white rounded-4 text-center">
+                <div class="mb-4">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-warning-subtle text-warning rounded-circle" style="width: 80px; height: 80px;">
+                        <i class="fa-solid fa-envelope-open-text fa-3x"></i>
+                    </span>
+                </div>
+                <h2 class="fw-bold mb-3 text-dark">Verify Your Email Address</h2>
+                <p class="text-muted mb-4">
+                    Welcome to <b>NayePankh Foundation</b>! Before you can access the volunteer dashboard and register for campaigns, you must verify your email address.
+                </p>
+                <div class="alert alert-info border-0 rounded-3 small text-start mb-4">
+                    <i class="fa-solid fa-circle-info me-2"></i>
+                    A verification link was sent to your email (<b>{{ user.email }}</b>) during registration. Please click the link to activate your account.
+                </div>
+                
+                <div class="mb-4">
+                    <button class="btn btn-primary-np w-100 rounded-pill py-2" onclick="alert('Verification link resent successfully! (Console/Email simulation)');">
+                        <i class="fa-solid fa-paper-plane me-2"></i>Resend Verification Email
+                    </button>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="d-flex justify-content-between align-items-center small">
+                    <span class="text-muted">Logged in as: <b>{{ user.username }}</b></span>
+                    <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link text-danger p-0 text-decoration-none">
+                            <i class="fa-solid fa-sign-out-alt me-1"></i>Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

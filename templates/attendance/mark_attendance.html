@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load attendance_tags %}
+
+{% block title %}Mark Attendance - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-3">
+        <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-clipboard-user me-2"></i>Mark Attendance</h2>
+        <a href="{% url 'dashboard:index' %}" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="fa-solid fa-arrow-left me-1"></i>Back to Dashboard</a>
+    </div>
+
+    <!-- Event & Date Selection Card -->
+    <div class="card card-custom p-4 mb-4 border-0 shadow-sm bg-white">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="event" class="form-label small fw-bold">Select Event</label>
+                <select name="event" id="event" class="form-select" onchange="this.form.submit();">
+                    <option value="">-- Choose an Event --</option>
+                    {% for evt in events %}
+                        <option value="{{ evt.pk }}" {% if selected_event.pk == evt.pk %}selected{% endif %}>{{ evt.name }} ({{ evt.date }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-4">
+                <label for="date" class="form-label small fw-bold">Attendance Date</label>
+                <input type="date" name="date" id="date" class="form-control" value="{{ date }}" onchange="this.form.submit();">
+            </div>
+            
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary-np w-100 py-2 rounded-pill">
+                    Load Roster
+                </button>
+            </div>
+        </form>
+    </div>
+
+    {% if selected_event %}
+        <div class="card card-custom border-0 shadow-sm bg-white overflow-hidden">
+            <div class="card-header-custom bg-light border-bottom">
+                <h5 class="fw-bold mb-0 text-dark">Roster: {{ selected_event.name }} | Date: {{ date }}</h5>
+            </div>
+            
+            <form method="post" action="{% url 'attendance:mark_attendance' %}">
+                {% csrf_token %}
+                <input type="hidden" name="event_id" value="{{ selected_event.pk }}">
+                <input type="hidden" name="date" value="{{ date }}">
+                
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Volunteer Name</th>
+                                <th>Volunteer ID</th>
+                                <th>Status</th>
+                                <th>Check-In Time</th>
+                                <th>Check-Out Time</th>
+                                <th>Total Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for vol in assigned_volunteers %}
+                                {% with att=existing_attendances|default:None %}
+                                    {% comment %} Fetch specific volunteer attendance {% endcomment %}
+                                    {% with v_att=existing_attendances|dict_get:vol.pk %}
+                                        <tr>
+                                            <td>{{ vol.get_full_name }}</td>
+                                            <td class="small">{{ vol.volunteer_profile.volunteer_id }}</td>
+                                            <td>
+                                                <input type="hidden" name="volunteer_ids" value="{{ vol.pk }}">
+                                                <select name="status_{{ vol.pk }}" class="form-select form-select-sm" style="width: 130px;">
+                                                    <option value="present" {% if v_att and v_att.status == 'present' %}selected{% endif %}>Present</option>
+                                                    <option value="absent" {% if v_att and v_att.status == 'absent' %}selected{% else %}{% if not v_att %}selected{% endif %}{% endif %}>Absent</option>
+                                                    <option value="half_day" {% if v_att and v_att.status == 'half_day' %}selected{% endif %}>Half Day</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input type="time" name="check_in_{{ vol.pk }}" class="form-control form-control-sm" value="{% if v_att and v_att.check_in_time %}{{ v_att.check_in_time|date:'H:i' }}{% endif %}" style="width: 120px;">
+                                            </td>
+                                            <td>
+                                                <input type="time" name="check_out_{{ vol.pk }}" class="form-control form-control-sm" value="{% if v_att and v_att.check_out_time %}{{ v_att.check_out_time|date:'H:i' }}{% endif %}" style="width: 120px;">
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold">{% if v_att %}{{ v_att.total_hours }}{% else %}0.0{% endif %} hr</span>
+                                                {% if v_att and v_att.is_qr_scanned %}
+                                                    <span class="badge bg-info ms-1 small" style="font-size: 0.65rem;">QR Code</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endwith %}
+                                {% endwith %}
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">No volunteers are currently assigned to this event. Please assign volunteers from the event details page.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if assigned_volunteers %}
+                    <div class="p-3 border-top text-center bg-light">
+                        <button type="submit" class="btn btn-secondary-np rounded-pill px-5">
+                            <i class="fa-solid fa-save me-1"></i>Save Attendance Roster
+                        </button>
+                    </div>
+                {% endif %}
+            </form>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fa-solid fa-clipboard-user fa-3x mb-3 text-primary d-block"></i>
+            Please select an event above to load the volunteer roster.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

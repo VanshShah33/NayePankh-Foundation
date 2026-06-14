@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to NayePankh Foundation</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+        <div style="background-color: #0056b3; padding: 20px; text-align: center; color: white;">
+            <h1 style="margin: 0; font-size: 24px;">Welcome to NayePankh Foundation!</h1>
+        </div>
+        <div style="padding: 20px;">
+            <p>Dear {{ user.first_name|default:user.username }},</p>
+            <p>Thank you for registering to volunteer with NayePankh Foundation. We are thrilled to have you join our mission to bring education, food, and hope to those in need.</p>
+            <p>Before you can log in and apply for volunteering events, please verify your email address by clicking the button below:</p>
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="{{ verify_url }}" style="background-color: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Verify Email Address</a>
+            </div>
+            <p style="font-size: 12px; color: #666;">If the button above does not work, copy and paste this URL into your web browser:<br>{{ verify_url }}</p>
+            <p>Warm regards,<br><b>NayePankh Foundation Team</b></p>
+        </div>
+        <div style="background-color: #f8fafc; padding: 15px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+            This email was sent by NayePankh Foundation, Noida, UP, India.
+        </div>
+    </div>
+</body>
+</html>

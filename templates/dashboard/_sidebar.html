@@ -1,0 +1,166 @@
+{% load static %}
+<div class="d-flex flex-column gap-2">
+    <!-- User identity card in sidebar -->
+    <div class="sidebar-identity-card text-center mb-3">
+        <div class="avatar-container mb-2">
+            {% if user.profile.profile_photo %}
+                <img src="{{ user.profile.profile_photo.url }}" class="sidebar-avatar" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%;" alt="Avatar">
+            {% else %}
+                <div class="sidebar-avatar-placeholder" style="width: 64px; height: 64px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;">
+                    <i class="fa-solid fa-user fa-lg"></i>
+                </div>
+            {% endif %}
+            <span class="online-indicator"></span>
+        </div>
+        <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.92rem; font-family: var(--font-heading);">{{ user.get_full_name|default:user.username }}</h6>
+        <span class="badge bg-primary-subtle text-primary fw-semibold px-2.5 py-1 rounded-pill" style="font-size: 0.72rem; letter-spacing: 0.3px;">
+            {{ user.profile.get_role_display|default:"Volunteer" }}
+        </span>
+    </div>
+
+    <!-- Sidebar links -->
+    <ul class="nav flex-column gap-1">
+        {% if user.profile.role == 'volunteer' and not user.is_superuser %}
+            <!-- Volunteer Navigation -->
+            <li class="nav-item">
+                <a href="{% url 'volunteers:my_profile' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'my_profile' %}active{% endif %}">
+                    <i class="fa-solid fa-user fa-fw me-2"></i>My Profile
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'dashboard:index' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'index' and 'profile' not in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line fa-fw me-2"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'events:event_list' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'event_list' %}active{% endif %}">
+                    <i class="fa-solid fa-calendar-days fa-fw me-2"></i>Campaigns
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'volunteers:my_id_card' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'my_id_card' %}active{% endif %}">
+                    <i class="fa-solid fa-id-card fa-fw me-2"></i>Digital ID Card
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'accounts:password_change' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'password_change' %}active{% endif %}">
+                    <i class="fa-solid fa-lock-open fa-fw me-2"></i>Change Password
+                </a>
+            </li>
+        {% else %}
+            <!-- Admin Navigation (NGO Admin & Super Admin) -->
+            <li class="nav-item">
+                <a href="{% url 'dashboard:index' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                    <i class="fa-solid fa-gauge-high fa-fw me-2"></i>Dashboard
+                </a>
+            </li>
+
+            <!-- Volunteers section -->
+            <li class="nav-item">
+                <span class="sidebar-heading">Volunteers</span>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'volunteers:volunteer_list' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'volunteer_list' and not 'status=pending' in request.META.QUERY_STRING %}active{% endif %}">
+                    <i class="fa-solid fa-users fa-fw me-2"></i>All Volunteers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'volunteers:volunteer_list' %}?status=pending" class="nav-link nav-link-sidebar {% if 'status=pending' in request.META.QUERY_STRING %}active{% endif %}">
+                    <i class="fa-solid fa-user-clock fa-fw me-2"></i>Pending Approvals
+                </a>
+            </li>
+
+            <!-- Events section -->
+            <li class="nav-item">
+                <span class="sidebar-heading">Events</span>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'events:event_admin_list' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'event_admin_list' %}active{% endif %}">
+                    <i class="fa-solid fa-calendar-check fa-fw me-2"></i>All Events
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'events:event_create' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'event_create' %}active{% endif %}">
+                    <i class="fa-solid fa-calendar-plus fa-fw me-2"></i>Create Event
+                </a>
+            </li>
+
+            <!-- Attendance section -->
+            <li class="nav-item">
+                <span class="sidebar-heading">Attendance</span>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'attendance:attendance_dashboard' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'attendance_dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-clipboard-user fa-fw me-2"></i>All Attendance
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'attendance:mark_attendance' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'mark_attendance' %}active{% endif %}">
+                    <i class="fa-solid fa-calendar-check fa-fw me-2"></i>Mark Attendance
+                </a>
+            </li>
+
+            <!-- Certificates section -->
+            <li class="nav-item">
+                <span class="sidebar-heading">Certificates</span>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'certificates:certificate_list' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'certificate_list' %}active{% endif %}">
+                    <i class="fa-solid fa-award fa-fw me-2"></i>All Certificates
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'certificates:generate_certificate' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'generate_certificate' %}active{% endif %}">
+                    <i class="fa-solid fa-file-signature fa-fw me-2"></i>Issue Certificate
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'certificates:bulk_certificate' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'bulk_certificate' %}active{% endif %}">
+                    <i class="fa-solid fa-mail-bulk fa-fw me-2"></i>Bulk Issue
+                </a>
+            </li>
+
+            <!-- Common Admin links -->
+            <li class="nav-item">
+                <span class="sidebar-heading">General</span>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'events:create_announcement' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'create_announcement' %}active{% endif %}">
+                    <i class="fa-solid fa-bullhorn fa-fw me-2"></i>Announcements
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'reports:report_dashboard' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'report_dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-pie fa-fw me-2"></i>Reports
+                </a>
+            </li>
+
+            <!-- Super Admin only links -->
+            {% if user.profile.role == 'super_admin' or user.is_superuser %}
+                <li class="nav-item">
+                    <span class="sidebar-heading">Administration</span>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:activity_logs' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'activity_logs' %}active{% endif %}">
+                        <i class="fa-solid fa-history fa-fw me-2"></i>Activity Logs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:contact_messages' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'contact_messages' %}active{% endif %}">
+                        <i class="fa-solid fa-inbox fa-fw me-2"></i>Contact Messages
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:user_role_manage' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'user_role_manage' %}active{% endif %}">
+                        <i class="fa-solid fa-user-shield fa-fw me-2"></i>User Roles
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'dashboard:system_settings' %}" class="nav-link nav-link-sidebar {% if request.resolver_match.url_name == 'system_settings' %}active{% endif %}">
+                        <i class="fa-solid fa-cog fa-fw me-2"></i>System Settings
+                    </a>
+                </li>
+            {% endif %}
+        {% endif %}
+    </ul>
+</div>

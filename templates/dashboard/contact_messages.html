@@ -1,0 +1,63 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Contact Inquiries - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none">Dashboard</a></li>
+<li class="breadcrumb-item active" aria-current="page">Contact Messages</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-3">
+    <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-envelope-open-text me-2"></i>Contact Inquiries</h2>
+</div>
+
+<div class="card card-custom border-0 shadow-sm bg-white overflow-hidden mb-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-custom mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Date Received</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th class="pe-4 text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in messages %}
+                        <tr>
+                            <td class="ps-4 small text-muted">{{ msg.created_at|date:"Y-m-d H:i" }}</td>
+                            <td class="fw-bold text-dark">{{ msg.name }}</td>
+                            <td><a href="mailto:{{ msg.email }}" class="text-decoration-none">{{ msg.email }}</a></td>
+                            <td>{{ msg.subject }}</td>
+                            <td><span class="small text-muted" title="{{ msg.message }}">{{ msg.message|truncatewords:10 }}</span></td>
+                            <td>
+                                <span class="badge {% if msg.is_resolved %}badge-active{% else %}badge-pending{% endif %}">
+                                    {% if msg.is_resolved %}Resolved{% else %}Unresolved{% endif %}
+                                </span>
+                            </td>
+                            <td class="pe-4 text-end">
+                                <form method="post" action="{% url 'dashboard:contact_messages' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="msg_id" value="{{ msg.pk }}">
+                                    <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                        {% if msg.is_resolved %}Mark Unresolved{% else %}Mark Resolved{% endif %}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">No contact messages received.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

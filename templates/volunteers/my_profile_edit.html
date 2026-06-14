@@ -1,0 +1,218 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Edit Profile - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none">Dashboard</a></li>
+<li class="breadcrumb-item"><a href="{% url 'volunteers:my_profile' %}" class="text-decoration-none">My Profile</a></li>
+<li class="breadcrumb-item active" aria-current="page">Edit Profile</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-user-pen me-2"></i>Edit Profile Details</h2>
+    <p class="text-muted mb-0">Modify your volunteer profile details and save changes.</p>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div class="row g-4">
+        <!-- Photo and ID Column -->
+        <div class="col-lg-4">
+            <div class="card card-custom border-0 shadow-sm bg-white p-4 text-center mb-4">
+                <h5 class="fw-bold text-dark mb-3">Profile Photo</h5>
+                <div class="mb-3">
+                    {% if user.profile.profile_photo %}
+                        <img id="imagePreview" src="{{ user.profile.profile_photo.url }}" class="rounded-circle border border-4 border-primary" style="width: 140px; height: 140px; object-fit: cover;" alt="Avatar">
+                    {% else %}
+                        <div id="imagePreviewFallback" class="rounded-circle bg-primary-light text-primary d-inline-flex align-items-center justify-content-center border border-4 border-primary" style="width: 140px; height: 140px; margin: 0 auto;">
+                            <i class="fa-solid fa-user fa-4x"></i>
+                        </div>
+                        <img id="imagePreview" class="rounded-circle border border-4 border-primary" style="width: 140px; height: 140px; object-fit: cover; display: none;" alt="Avatar">
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3 text-start">
+                    <label for="id_profile_photo" class="form-label small fw-bold">Upload Photo</label>
+                    <input type="file" name="profile_photo" id="id_profile_photo" class="form-control" accept="image/*" onchange="previewImage(event);">
+                    <div class="form-text small">JPEG, PNG, or GIF. Max 5MB.</div>
+                </div>
+            </div>
+            
+            <div class="card card-custom border-0 shadow-sm bg-white p-4 text-center">
+                <h6 class="fw-bold text-dark mb-2">Volunteer Status</h6>
+                <span class="badge {% if volunteer.status == 'active' %}badge-active{% elif volunteer.status == 'pending' %}badge-pending{% else %}badge-inactive{% endif %} px-4 py-2 fs-6 rounded-pill mb-2">
+                    {{ volunteer.get_status_display }}
+                </span>
+                <p class="text-muted small mb-0 mt-1">Contact NGO Admin to change status permissions.</p>
+            </div>
+        </div>
+        
+        <!-- Editable Tabs Column -->
+        <div class="col-lg-8">
+            <div class="card card-custom border-0 shadow-sm bg-white p-4">
+                <!-- Tab Headers -->
+                <ul class="nav nav-tabs border-bottom mb-4 flex-nowrap overflow-auto" id="editProfileTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-bold text-nowrap" id="edit-personal-tab" data-bs-toggle="tab" data-bs-target="#edit-personal" type="button" role="tab" aria-controls="edit-personal" aria-selected="true">
+                            <i class="fa-solid fa-circle-info me-2 text-primary"></i>Personal Info
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold text-nowrap" id="edit-contact-tab" data-bs-toggle="tab" data-bs-target="#edit-contact" type="button" role="tab" aria-controls="edit-contact" aria-selected="false">
+                            <i class="fa-solid fa-address-book me-2 text-success"></i>Contact & Address
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold text-nowrap" id="edit-skills-tab" data-bs-toggle="tab" data-bs-target="#edit-skills" type="button" role="tab" aria-controls="edit-skills" aria-selected="false">
+                            <i class="fa-solid fa-graduation-cap me-2 text-warning"></i>Skills & Interests
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold text-nowrap" id="edit-emergency-tab" data-bs-toggle="tab" data-bs-target="#edit-emergency" type="button" role="tab" aria-controls="edit-emergency" aria-selected="false">
+                            <i class="fa-solid fa-truck-medical me-2 text-danger"></i>Emergency
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold text-nowrap" id="edit-documents-tab" data-bs-toggle="tab" data-bs-target="#edit-documents" type="button" role="tab" aria-controls="edit-documents" aria-selected="false">
+                            <i class="fa-solid fa-file-invoice me-2 text-info"></i>Documents
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Tab Contents -->
+                <div class="tab-content" id="editProfileTabsContent">
+                    <!-- Personal Info Tab -->
+                    <div class="tab-pane fade show active" id="edit-personal" role="tabpanel" aria-labelledby="edit-personal-tab">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_first_name" class="form-label fw-bold small">First Name</label>
+                                {{ user_form.first_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_last_name" class="form-label fw-bold small">Last Name</label>
+                                {{ user_form.last_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_gender" class="form-label fw-bold small">Gender</label>
+                                {{ volunteer_form.gender }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_date_of_birth" class="form-label fw-bold small">Date of Birth</label>
+                                {{ volunteer_form.date_of_birth }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_education" class="form-label fw-bold small">Education Qualification</label>
+                                {{ volunteer_form.education }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_occupation" class="form-label fw-bold small">Occupation</label>
+                                {{ volunteer_form.occupation }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact & Address Tab -->
+                    <div class="tab-pane fade" id="edit-contact" role="tabpanel" aria-labelledby="edit-contact-tab">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_email" class="form-label fw-bold small">Email Address</label>
+                                {{ user_form.email }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_phone_number" class="form-label fw-bold small">Phone Number</label>
+                                {{ user_profile_form.phone_number }}
+                            </div>
+                            <div class="col-12">
+                                <label for="id_address" class="form-label fw-bold small">Address</label>
+                                {{ volunteer_form.address }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_city" class="form-label fw-bold small">City</label>
+                                {{ volunteer_form.city }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_state" class="form-label fw-bold small">State</label>
+                                {{ volunteer_form.state }}
+                            </div>
+                            <div class="col-md-4">
+                                <label for="id_pincode" class="form-label fw-bold small">Pincode</label>
+                                {{ volunteer_form.pincode }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skills & Interests Tab -->
+                    <div class="tab-pane fade" id="edit-skills" role="tabpanel" aria-labelledby="edit-skills-tab">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="id_skills" class="form-label fw-bold small">Skills (comma-separated)</label>
+                                {{ volunteer_form.skills }}
+                            </div>
+                            <div class="col-12">
+                                <label for="id_interests" class="form-label fw-bold small">Interests & Hobbies</label>
+                                {{ volunteer_form.interests }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_availability" class="form-label fw-bold small">Availability</label>
+                                {{ volunteer_form.availability }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Contacts Tab -->
+                    <div class="tab-pane fade" id="edit-emergency" role="tabpanel" aria-labelledby="edit-emergency-tab">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_emergency_contact_name" class="form-label fw-bold small">Emergency Contact Name</label>
+                                {{ volunteer_form.emergency_contact_name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_emergency_contact_number" class="form-label fw-bold small">Emergency Contact Number</label>
+                                {{ volunteer_form.emergency_contact_number }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade" id="edit-documents" role="tabpanel" aria-labelledby="edit-documents-tab">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="id_resume" class="form-label fw-bold small">Resume Document (PDF/DOCX)</label>
+                                {{ volunteer_form.resume }}
+                                {% if volunteer.resume %}
+                                    <div class="mt-2 text-muted small"><i class="fa-solid fa-circle-check text-success me-1"></i>Current: <a href="{{ volunteer.resume.url }}" target="_blank">Download Resume PDF</a></div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'volunteers:my_profile' %}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary-np rounded-pill px-5">
+                        <i class="fa-solid fa-floppy-disk me-1"></i>Save Profile Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){
+            var output = document.getElementById('imagePreview');
+            output.src = reader.result;
+            output.style.display = 'block';
+            var fallback = document.getElementById('imagePreviewFallback');
+            if(fallback) fallback.style.display = 'none';
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+{% endblock %}

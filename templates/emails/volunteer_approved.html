@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Volunteer Account Approved - NayePankh Foundation</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+        <div style="background-color: #28a745; padding: 20px; text-align: center; color: white;">
+            <h1 style="margin: 0; font-size: 24px;">Welcome Aboard! Account Approved</h1>
+        </div>
+        <div style="padding: 20px;">
+            <p>Dear {{ user.first_name|default:user.username }},</p>
+            <p>We are delighted to inform you that your volunteer registration profile has been **approved and activated** by our administrators!</p>
+            <p>You now have full access to our NayePankh volunteer portal, allowing you to:</p>
+            <ul>
+                <li>Explore and apply for active campaigns & education drives.</li>
+                <li>View and print your official <b>Digital Volunteer ID Card</b>.</li>
+                <li>Log check-in/out attendance using site QR codes.</li>
+                <li>Download verification certificates once your assigned events are completed.</li>
+            </ul>
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="http://127.0.0.1:8000/accounts/login/" style="background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Log In to Portal</a>
+            </div>
+            <p>Thank you for choosing to fly with NayePankh. We look forward to your valuable contribution!</p>
+            <p>Warm regards,<br><b>NayePankh Foundation Team</b></p>
+        </div>
+        <div style="background-color: #f8fafc; padding: 15px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+            This email was sent by NayePankh Foundation, Sector-62, Noida, UP, India.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,383 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static %}
+
+{% block title %}NGO Workspace - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="container-fluid px-0">
+    <!-- Header Block -->
+    <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom flex-wrap gap-3" style="border-bottom-color: rgba(226,232,240,0.6) !important;">
+        <div>
+            <h2 class="fw-bold mb-1 text-dark" style="font-family: var(--font-heading); letter-spacing: -1.2px; font-size: 1.85rem;">NGO Dashboard Overview</h2>
+            <p class="text-muted mb-0" style="font-size: 0.9rem;">Track and manage volunteer registrations, drive attendance, and certificate metrics.</p>
+        </div>
+        <div>
+            <a href="{% url 'events:event_create' %}" class="btn btn-primary-np rounded-pill px-4 py-2.5 shadow-sm d-inline-flex align-items-center gap-2" style="font-size: 0.88rem;">
+                <i class="fa-solid fa-plus"></i> Create Drive
+            </a>
+        </div>
+    </div>
+
+    <!-- 1. Stat Cards Grid (Row 1 & 2 combined into a clean responsive row) -->
+    <div class="row g-4 mb-4">
+        <!-- Total Volunteers -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-primary h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Total Volunteers</span>
+                    <div class="stat-icon" style="color: var(--np-primary);">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ total_vols }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-arrow-trend-up me-1"></i>+8%</span>
+                        <span class="stat-trend-label">vs last month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Volunteers -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-success h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Active Volunteers</span>
+                    <div class="stat-icon" style="color: #10b981;">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ active_vols }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-check-double me-1"></i>100% verified</span>
+                        <span class="stat-trend-label">active members</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Rate -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-danger h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Attendance Rate</span>
+                    <div class="stat-icon" style="color: #ef4444;">
+                        <i class="fa-solid fa-percentage"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ attendance_rate }}%</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-gauge-high me-1"></i>High</span>
+                        <span class="stat-trend-label">engagement rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificates Issued -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-info h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Certificates Issued</span>
+                    <div class="stat-icon" style="color: #06b6d4;">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ certificates_issued }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-shield-halved me-1"></i>Secure</span>
+                        <span class="stat-trend-label">PDF downloads</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Total Conducted Events -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-secondary h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Total Conducted Events</span>
+                    <div class="stat-icon" style="color: #64748b;">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ total_events }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-circle-check me-1"></i>Completed</span>
+                        <span class="stat-trend-label">drives count</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Scheduled Campaigns -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-warning h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Upcoming Campaigns</span>
+                    <div class="stat-icon" style="color: #f59e0b;">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ upcoming_events }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-warning"><i class="fa-solid fa-hourglass-half me-1"></i>Active</span>
+                        <span class="stat-trend-label">registrations open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Campaigns -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-success h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Completed Campaigns</span>
+                    <div class="stat-icon" style="color: #10b981;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ completed_events }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-arrow-trend-up me-1"></i>Growth</span>
+                        <span class="stat-trend-label">active drives</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Registrations Flow -->
+        <div class="col-xl-3 col-sm-6">
+            <div class="stat-card stat-card-primary h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="stat-label">Monthly Signups</span>
+                    <div class="stat-icon" style="color: var(--np-primary);">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="stat-number mb-2 stat-number-manrope" style="color: var(--np-dark);">{{ monthly_registrations }}</h3>
+                    <div class="mt-2 pt-2 border-top" style="border-top-color: rgba(226,232,240,0.6) !important;">
+                        <span class="stat-trend text-success"><i class="fa-solid fa-check me-1"></i>Stable</span>
+                        <span class="stat-trend-label">registration flow</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card card-dashboard p-4 h-100 border-light shadow-sm">
+                <h5 class="fw-bold text-dark mb-4" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-chart-line text-teal me-2" style="color: var(--np-primary);"></i>Volunteer Growth & Campaign Distributions</h5>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <span class="small text-muted d-block text-center mb-2 fw-medium">Volunteer Signups (Last 6 Months)</span>
+                        <canvas id="growthChart" style="max-height: 230px;"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="small text-muted d-block text-center mb-2 fw-medium">Event Participation by Category</span>
+                        <canvas id="participationChart" style="max-height: 230px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card card-dashboard p-4 h-100 border-light shadow-sm">
+                <h5 class="fw-bold text-dark mb-4" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-chart-pie text-teal me-2" style="color: var(--np-secondary);"></i>Attendance Analytics</h5>
+                <div class="d-flex align-items-center justify-content-center" style="height: 230px;">
+                    <canvas id="attendanceChart" style="max-height: 200px; max-width: 200px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Approvals and Logs Row -->
+    <div class="row g-4">
+        <!-- Pending Approvals -->
+        <div class="col-lg-6">
+            <div class="card card-dashboard h-100 overflow-hidden border-light shadow-sm">
+                <div class="card-header-custom bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-user-clock me-2 text-teal" style="color: var(--np-primary);"></i>Pending Approvals</h5>
+                    <a href="{% url 'volunteers:volunteer_list' %}?status=pending" class="small text-decoration-none fw-bold text-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for vol in pending_volunteers %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center py-3 border-light">
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.9rem;">{{ vol.user.get_full_name|default:vol.user.username }}</h6>
+                                    <p class="text-muted small mb-0">{{ vol.volunteer_id }} | {{ vol.city }}, {{ vol.state }}</p>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <form action="{% url 'volunteers:approve_volunteer_quick' vol.pk %}?next={% url 'dashboard:index' %}" method="post" class="d-inline m-0">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-success btn-sm rounded-pill px-3" style="font-size: 0.75rem;"><i class="fa-solid fa-check me-1"></i>Approve</button>
+                                    </form>
+                                    <a href="{% url 'volunteers:volunteer_detail' vol.pk %}" class="btn btn-outline-primary btn-sm rounded-pill px-3" style="font-size: 0.75rem;">Review</a>
+                                </div>
+                            </li>
+                        {% empty %}
+                            <li class="list-group-item text-center py-5 text-muted small border-light">No pending volunteer approvals at this moment.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Logs -->
+        <div class="col-lg-6">
+            <div class="card card-dashboard h-100 overflow-hidden border-light shadow-sm">
+                <div class="card-header-custom bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem;"><i class="fa-solid fa-history me-2 text-teal" style="color: var(--np-primary);"></i>Recent Activity Logs</h5>
+                    {% if user.profile.role == 'super_admin' or user.is_superuser %}
+                        <a href="{% url 'dashboard:activity_logs' %}" class="small text-decoration-none fw-bold text-primary">View All</a>
+                    {% endif %}
+                </div>
+                <div class="card-body p-0">
+                    <div style="max-height: 330px; overflow-y: auto;">
+                        <ul class="list-group list-group-flush">
+                            {% for log in recent_logs %}
+                                <li class="list-group-item py-3 border-light">
+                                    <p class="small text-dark mb-1" style="font-size: 0.85rem; line-height: 1.45;">
+                                        <b class="text-teal" style="color: var(--np-primary);">{{ log.user.username|default:"System" }}</b> ({{ log.ip_address|default:"N/A" }}): {{ log.action }} - {{ log.details }}
+                                    </p>
+                                    <span class="text-muted small" style="font-size: 0.72rem;"><i class="fa-solid fa-clock me-1"></i>{{ log.timestamp|date:"Y-m-d H:i" }}</span>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-center py-5 text-muted small border-light">No logged actions recorded.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Set Chart.js Defaults to use Inter/Poppins Fonts
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = "#475569";
+        
+        fetch("{% url 'dashboard:chart_data' %}")
+            .then(response => response.json())
+            .then(data => {
+                // 1. Growth Chart (Line)
+                const growthCtx = document.getElementById('growthChart').getContext('2d');
+                new Chart(growthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: data.growth_labels,
+                        datasets: [{
+                            label: 'New Signups',
+                            data: data.growth_data,
+                            borderColor: '#0F766E',             /* Deep Teal */
+                            backgroundColor: 'rgba(15, 118, 110, 0.08)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#0F766E',
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: { 
+                            y: { 
+                                grid: { color: '#f1f5f9' },
+                                beginAtZero: true, 
+                                ticks: { stepSize: 1 } 
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+
+                // 2. Attendance Chart (Doughnut)
+                const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+                new Chart(attendanceCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.attendance_labels,
+                        datasets: [{
+                            data: data.attendance_data,
+                            backgroundColor: ['#10B981', '#EF4444', '#F59E0B'], /* Emerald, Red, Amber */
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { 
+                                position: 'bottom',
+                                labels: { boxWidth: 12, padding: 15 }
+                            }
+                        }
+                    }
+                });
+
+                // 3. Participation Chart (Bar)
+                const participationCtx = document.getElementById('participationChart').getContext('2d');
+                new Chart(participationCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.participation_labels,
+                        datasets: [{
+                            label: 'Registrations',
+                            data: data.participation_data,
+                            backgroundColor: '#14B8A6',        /* Teal-500 */
+                            borderRadius: 8,
+                            barThickness: 24
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: { 
+                            y: { 
+                                grid: { color: '#f1f5f9' },
+                                beginAtZero: true, 
+                                ticks: { stepSize: 1 } 
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            });
+    });
+</script>
+{% endblock %}

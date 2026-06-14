@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="position-relative overflow-hidden bg-light pb-5">
+    
+    <!-- Premium Header Section -->
+    <section class="position-relative z-1 mb-5" style="background: linear-gradient(135deg, var(--np-dark) 0%, #1e293b 100%); padding-top: 80px; padding-bottom: 120px;">
+        <div class="position-absolute w-100 h-100 top-0 start-0" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; opacity: 0.15; mix-blend-mode: overlay;"></div>
+        <div class="container position-relative z-1 text-center reveal-element">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1.5 mb-3 fw-bold text-uppercase tracking-wide">Get in Touch</span>
+            <h1 class="display-4 fw-extrabold text-white mb-3" style="letter-spacing: -1px;">Contact Us</h1>
+            <p class="lead text-white opacity-75 col-lg-6 mx-auto mb-0" style="font-size: 1.15rem; line-height: 1.7;">
+                Have a question or want to collaborate with us? Feel free to write to us or visit our headquarters. We'd love to hear from you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Details and Form Section -->
+    <section class="position-relative z-1" style="margin-top: -80px;">
+        <div class="container py-4">
+            <div class="row g-5 align-items-stretch">
+                <!-- Contact Details Panel -->
+                <div class="col-lg-5 reveal-element">
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-lg text-white h-100 rounded-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--np-primary) 0%, #2a1fc0 100%);">
+                        <div class="position-absolute" style="bottom: -50px; right: -50px; width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%; border: 20px solid rgba(255,255,255,0.02);"></div>
+                        
+                        <div class="position-relative z-1">
+                            <h3 class="fw-bold mb-4 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-building-circle-arrow-right"></i> Office Details
+                            </h3>
+                            <p class="mb-5 opacity-75" style="line-height: 1.7;">Feel free to visit our registration desk or send mail inquiries directly to our head office. We are open Monday through Saturday.</p>
+                            
+                            <div class="d-flex align-items-start gap-4 mb-4">
+                                <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 50px; height: 50px;">
+                                    <i class="fa-solid fa-location-dot fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Headquarters</h5>
+                                    <p class="small mb-0 opacity-75">NayePankh Foundation, Sector-62<br>Noida, Uttar Pradesh - 201301</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-4 mb-4">
+                                <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 50px; height: 50px;">
+                                    <i class="fa-solid fa-phone fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Phone Enquiries</h5>
+                                    <p class="small mb-0 opacity-75">+91 800-000-0000<br>(10:00 AM - 6:00 PM)</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-4">
+                                <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 50px; height: 50px;">
+                                    <i class="fa-solid fa-envelope fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Email Support</h5>
+                                    <p class="small mb-0 opacity-75">support@nayepankh.org<br>volunteer@nayepankh.org</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Links inside contact panel -->
+                            <div class="mt-5 pt-4 border-top border-light border-opacity-25 d-flex gap-3">
+                                <a href="#" class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center hover-grow" style="width: 45px; height: 45px;"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center hover-grow" style="width: 45px; height: 45px;"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="#" class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center hover-grow" style="width: 45px; height: 45px;"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form Panel -->
+                <div class="col-lg-7 reveal-element" style="transition-delay: 0.1s;">
+                    <div class="card card-custom p-4 p-md-5 border-0 shadow-lg bg-white rounded-5 h-100">
+                        <h3 class="fw-bold mb-2 text-dark">Send Us a Message</h3>
+                        <p class="text-muted mb-4 pb-2" style="font-size: 1.05rem;">We usually reply within 24 hours.</p>
+                        
+                        <form action="{% url 'dashboard:contact' %}" method="post">
+                            {% csrf_token %}
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="id_name" class="form-label small fw-bold text-uppercase tracking-wide text-muted">Full Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 border-0" style="border-radius: 12px 0 0 12px;"><i class="fa-regular fa-user text-muted"></i></span>
+                                        {{ form.name }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="id_email" class="form-label small fw-bold text-uppercase tracking-wide text-muted">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 border-0" style="border-radius: 12px 0 0 12px;"><i class="fa-regular fa-envelope text-muted"></i></span>
+                                        {{ form.email }}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="id_subject" class="form-label small fw-bold text-uppercase tracking-wide text-muted">Subject</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 border-0" style="border-radius: 12px 0 0 12px;"><i class="fa-regular fa-bookmark text-muted"></i></span>
+                                        {{ form.subject }}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="id_message" class="form-label small fw-bold text-uppercase tracking-wide text-muted">Your Message</label>
+                                    {{ form.message }}
+                                </div>
+                                <div class="col-12 mt-5">
+                                    <button type="submit" class="btn btn-primary-np w-100 py-3 rounded-pill fw-bold pulse-btn" style="font-size: 1.1rem;">
+                                        <i class="fa-solid fa-paper-plane me-2"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

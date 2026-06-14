@@ -1,0 +1,614 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Premium Animated Background Blobs -->
+<div class="position-relative overflow-hidden" style="background-color: var(--np-light);">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <!-- 1. Hero Section -->
+    <section class="position-relative z-1 pt-5 pb-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 animate-fade-in">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-4" style="background: rgba(15, 118, 110, 0.08); border: 1px solid rgba(15, 118, 110, 0.15);">
+                        <span class="badge rounded-pill" style="background-color: var(--np-accent); color: var(--np-dark); font-weight: 700; font-size: 0.75rem;">Impact</span>
+                        <span class="fw-semibold small text-primary" style="font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.2px;">Over {{ lives_impacted|default:"10k" }} Lives Empowered</span>
+                    </div>
+                    <h1 class="display-3 fw-bold mb-4 text-dark" style="line-height: 1.15; font-family: var(--font-heading); letter-spacing: -1.5px;">
+                        Giving Wings to Underserved Dreams:<br>
+                        <span class="text-gradient">NayePankh Foundation</span>
+                    </h1>
+                    <p class="lead mb-4 text-muted" style="font-size: 1.12rem; line-height: 1.7;">
+                        Join hands with India's fastest-growing youth-led NGO. We are committed to uplifting underprivileged communities through active grassroots campaigns in primary education, nutrition, health, and environmental sustainability.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
+                        <a href="{% url 'accounts:register' %}" class="btn btn-primary-np px-5 py-3 rounded-pill fw-bold shadow-lg pulse-btn">
+                            <i class="fa-solid fa-hand-holding-heart me-2"></i> Join as a Volunteer
+                        </a>
+                        <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary px-5 py-3 rounded-pill fw-bold bg-white text-dark shadow-sm hover-grow" style="border: 1.5px solid var(--np-gray-light); transition: var(--transition-smooth);">
+                            Explore Drives
+                        </a>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; border: 2px solid #fff; z-index: 4;"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="rounded-circle w-100 h-100 object-fit-cover" alt="User"></div>
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; margin-left: -14px; border: 2px solid #fff; z-index: 3;"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="rounded-circle w-100 h-100 object-fit-cover" alt="User"></div>
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; margin-left: -14px; border: 2px solid #fff; z-index: 2;"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=100&q=80" class="rounded-circle w-100 h-100 object-fit-cover" alt="User"></div>
+                            <div class="bg-teal text-white fw-bold rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; margin-left: -14px; border: 2px solid #fff; z-index: 1; font-size: 0.8rem; background-color: var(--np-primary);">10k+</div>
+                        </div>
+                        <div class="small fw-semibold text-muted" style="line-height: 1.3;">
+                            <span class="text-dark fw-bold">10,000+ Volunteers</span><br>Active across national chapters
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 d-none d-lg-block position-relative">
+                    <div class="position-relative w-100" style="height: 520px; z-index: 2;">
+                        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/YKbL494Mv8Ip3qgy/whatsapp-image-2023-01-31-at-9.40.45-pm-dWxpDb2pNbCaxERZ.jpeg" alt="Volunteers" class="w-100 h-100 object-fit-cover rounded-5 shadow-lg border border-4 border-white">
+                        
+                        <!-- Floating Glass Card -->
+                        <div class="position-absolute glass-card-premium p-4 text-center reveal-element" style="bottom: -25px; left: -25px; width: 210px;">
+                            <div class="bg-success-subtle text-success rounded-circle mx-auto mb-2.5 d-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
+                                <i class="fa-solid fa-seedling fa-lg text-teal" style="color: var(--np-primary) !important;"></i>
+                            </div>
+                            <h2 class="fw-bold text-dark mb-0 stat-number-manrope">{{ total_events|default:"120" }}+</h2>
+                            <p class="text-muted small fw-semibold mb-0">Completed Drives</p>
+                        </div>
+                        
+                        <!-- Floating Glass Card 2 -->
+                        <div class="position-absolute glass-card-premium p-4 text-center reveal-element" style="top: 40px; right: -25px; width: 210px;">
+                            <div class="bg-primary-subtle text-primary rounded-circle mx-auto mb-2.5 d-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
+                                <i class="fa-solid fa-clock fa-lg" style="color: var(--np-accent) !important;"></i>
+                            </div>
+                            <h2 class="fw-bold text-dark mb-0 stat-number-manrope">{{ total_hours|default:"5k"|floatformat:"0" }}+</h2>
+                            <p class="text-muted small fw-semibold mb-0">Total Service Hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Foundation -->
+    <section class="py-5 bg-white position-relative z-1">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal-element">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small d-block mb-2.5" style="font-family: var(--font-heading);">About Our Mission</span>
+                    <h2 class="display-6 fw-bold mb-4" style="font-family: var(--font-heading);">Nurturing Hopes, Elevating Underprivileged Lives</h2>
+                    <p class="text-muted mb-4" style="line-height: 1.7;">
+                        NayePankh Foundation is a government-registered NGO established to bridge structural gaps in education, food distribution, basic healthcare, and ecological development. Powered by youth leaders and technology, we organize daily drives targeting local slum pockets and marginalized segments.
+                    </p>
+                    <p class="text-muted mb-4" style="line-height: 1.7;">
+                        We believe that transformation starts with daily grassroots action. By empowering volunteers with transparency, digital portfolios, and real-time tracking, we cultivate an active culture of empathy and civic duty.
+                    </p>
+                    <div class="row g-4 mt-2">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-teal text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--np-primary);">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <span class="fw-bold text-dark small">100% Transparent</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-teal text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--np-primary);">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <span class="fw-bold text-dark small">Youth-Led Community</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 reveal-element">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-4 rounded-4 border shadow-sm text-center h-100 bg-light border-light hover-grow">
+                                <div class="text-teal mb-3" style="font-size: 2rem; color: var(--np-primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <h5 class="fw-bold text-dark mb-2">Education</h5>
+                                <p class="text-muted small mb-0">Literacy camps and study supplies for slum children.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 rounded-4 border shadow-sm text-center h-100 bg-light border-light hover-grow">
+                                <div class="text-teal mb-3" style="font-size: 2rem; color: var(--np-primary);"><i class="fa-solid fa-bowl-food"></i></div>
+                                <h5 class="fw-bold text-dark mb-2">Nutrition</h5>
+                                <p class="text-muted small mb-0">Free daily meal distributions combating hunger.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 rounded-4 border shadow-sm text-center h-100 bg-light border-light hover-grow">
+                                <div class="text-teal mb-3" style="font-size: 2rem; color: var(--np-primary);"><i class="fa-solid fa-tree"></i></div>
+                                <h5 class="fw-bold text-dark mb-2">Ecology</h5>
+                                <p class="text-muted small mb-0">Planting native trees to build urban green covers.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-4 rounded-4 border shadow-sm text-center h-100 bg-light border-light hover-grow">
+                                <div class="text-teal mb-3" style="font-size: 2rem; color: var(--np-primary);"><i class="fa-solid fa-hospital"></i></div>
+                                <h5 class="fw-bold text-dark mb-2">Healthcare</h5>
+                                <p class="text-muted small mb-0">Free diagnostic camps and medicine distribution.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Impact Counter -->
+    <section class="py-5 position-relative z-1" style="background: linear-gradient(135deg, var(--np-primary) 0%, #064e3b 100%);">
+        <div class="container py-5 text-center text-white">
+            <div class="row mb-5 justify-content-center reveal-element">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill px-3 py-1.5 mb-3" style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25);">Real-Time Counter</span>
+                    <h2 class="display-6 fw-bold text-white mb-3" style="font-family: var(--font-heading);">Our Impact In Numbers</h2>
+                    <p class="text-white-50 fs-6">Every single volunteer hour and donation translates directly into positive change on the ground.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-sm-6 reveal-element">
+                    <div class="p-4 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="text-warning mb-3" style="font-size: 2rem; color: var(--np-accent) !important;"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <h1 class="display-5 fw-bold mb-1 stat-number-manrope text-white">{{ total_hours|default:"5k"|floatformat:"0" }}</h1>
+                        <p class="text-white-50 small mb-0">Volunteer Hours Logged</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal-element" style="transition-delay: 0.1s;">
+                    <div class="p-4 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="text-warning mb-3" style="font-size: 2rem; color: var(--np-accent) !important;"><i class="fa-solid fa-users"></i></div>
+                        <h1 class="display-5 fw-bold mb-1 stat-number-manrope text-white">{{ total_volunteers|default:"500" }}+</h1>
+                        <p class="text-white-50 small mb-0">Active Registered Volunteers</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal-element" style="transition-delay: 0.2s;">
+                    <div class="p-4 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="text-warning mb-3" style="font-size: 2rem; color: var(--np-accent) !important;"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h1 class="display-5 fw-bold mb-1 stat-number-manrope text-white">{{ total_events|default:"120" }}</h1>
+                        <p class="text-white-50 small mb-0">Successful Drives Conducted</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 reveal-element" style="transition-delay: 0.3s;">
+                    <div class="p-4 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div class="text-warning mb-3" style="font-size: 2rem; color: var(--np-accent) !important;"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h1 class="display-5 fw-bold mb-1 stat-number-manrope text-white">{{ lives_impacted|default:"10k" }}</h1>
+                        <p class="text-white-50 small mb-0">Lives Impacted Nationwide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Success Stories Carousel -->
+    <section class="py-5 bg-white position-relative z-1">
+        <div class="container py-5">
+            <div class="row mb-5 justify-content-center text-center reveal-element">
+                <div class="col-lg-7">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small d-block mb-2">Case Studies</span>
+                    <h2 class="display-6 fw-bold mb-3" style="font-family: var(--font-heading);">Success Stories</h2>
+                    <p class="text-muted lead fs-6">Real stories of change, demonstrating how drives directly uplift lives.</p>
+                </div>
+            </div>
+            
+            <div id="storiesCarousel" class="carousel slide reveal-element" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row align-items-center g-5 p-4 rounded-5 border bg-light border-light shadow-sm">
+                            <div class="col-md-5">
+                                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80" alt="Story 1" class="w-100 object-fit-cover rounded-4" style="height: 340px;">
+                            </div>
+                            <div class="col-md-7 ps-md-4">
+                                <span class="badge bg-primary-subtle text-primary mb-3">Nutrition Drive</span>
+                                <h3 class="fw-bold text-dark mb-3">Sita's Daily Nutrition Program</h3>
+                                <p class="text-muted mb-4" style="line-height: 1.7;">
+                                    "Before NayePankh started their food distribution drive in our area, my siblings and I often went to sleep on empty stomachs. Now, we receive a nutritious meal every single afternoon, allowing us to focus on our schools."
+                                </p>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle border border-2 border-primary" style="width: 44px; height: 44px; overflow: hidden;">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold text-dark mb-0">Sita Devi</h6>
+                                        <span class="text-muted small">Beneficiary, Noida Slum</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="row align-items-center g-5 p-4 rounded-5 border bg-light border-light shadow-sm">
+                            <div class="col-md-5">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Story 2" class="w-100 object-fit-cover rounded-4" style="height: 340px;">
+                            </div>
+                            <div class="col-md-7 ps-md-4">
+                                <span class="badge bg-primary-subtle text-primary mb-3">Education Drive</span>
+                                <h3 class="fw-bold text-dark mb-3">Karan's Journey to Literacy</h3>
+                                <p class="text-muted mb-4" style="line-height: 1.7;">
+                                    "I worked as a child ragpicker and couldn't write my name. The volunteers taught me alphabets and arithmetic in a nearby tent. Today, NayePankh has helped admit me into a formal local primary school."
+                                </p>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle border border-2 border-primary" style="width: 44px; height: 44px; overflow: hidden;">
+                                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold text-dark mb-0">Karan S.</h6>
+                                        <span class="text-muted small">Beneficiary, Ghaziabad Drive</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" type="button" data-bs-target="#storiesCarousel" data-bs-slide="prev" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" type="button" data-bs-target="#storiesCarousel" data-bs-slide="next" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Upcoming Events Timeline -->
+    <section class="py-5 position-relative z-1" style="background-color: var(--np-light);">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-6 reveal-element">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small d-block mb-2">Calendar</span>
+                    <h2 class="display-6 fw-bold mb-4" style="font-family: var(--font-heading);">Campaign Timelines</h2>
+                    <p class="text-muted mb-5" style="line-height: 1.7;">
+                        Check out our upcoming drives. Register as a volunteer to check-in, scan QR attendance cards, and earn certificate credits.
+                    </p>
+                    
+                    <div class="timeline-journey">
+                        {% for event in recent_events %}
+                            <div class="timeline-journey-item">
+                                <span class="text-primary fw-bold small d-block mb-1">{{ event.date|date:"F d, Y" }} — {{ event.get_category_display }}</span>
+                                <h5 class="fw-bold text-dark mb-2">{{ event.name }}</h5>
+                                <p class="text-muted small mb-3">{{ event.description|truncatewords:20 }}</p>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="small text-muted"><i class="fa-solid fa-location-dot me-1.5 text-primary"></i>{{ event.location }}</span>
+                                    <a href="{% url 'events:event_detail' event.pk %}" class="btn btn-link btn-sm p-0 fw-bold text-primary text-decoration-none">
+                                        View Details <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="text-muted py-3">No upcoming events scheduled at this moment. Stay tuned!</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 6. Volunteer Journey Timeline -->
+                <div class="col-lg-6 reveal-element">
+                    <span class="text-secondary fw-bold text-uppercase tracking-wide small d-block mb-2">How It Works</span>
+                    <h2 class="display-6 fw-bold mb-4" style="font-family: var(--font-heading);">Your Volunteer Journey</h2>
+                    <p class="text-muted mb-5" style="line-height: 1.7;">
+                        Getting started with NayePankh is simple. Follow these 5 steps to establish your digital volunteer portfolio.
+                    </p>
+                    
+                    <div class="timeline-journey">
+                        <div class="timeline-journey-item">
+                            <span class="text-secondary fw-bold small d-block mb-1">Step 01</span>
+                            <h5 class="fw-bold text-dark mb-1">Create Account</h5>
+                            <p class="text-muted small mb-0">Sign up online and complete your volunteer profile detailing your skills and availability.</p>
+                        </div>
+                        <div class="timeline-journey-item">
+                            <span class="text-secondary fw-bold small d-block mb-1">Step 02</span>
+                            <h5 class="fw-bold text-dark mb-1">Select & Register for Events</h5>
+                            <p class="text-muted small mb-0">Browse active education, hunger, or health campaigns and select a drive near you.</p>
+                        </div>
+                        <div class="timeline-journey-item">
+                            <span class="text-secondary fw-bold small d-block mb-1">Step 03</span>
+                            <h5 class="fw-bold text-dark mb-1">Scan QR Attendance</h5>
+                            <p class="text-muted small mb-0">Attend the drive and check-in by scanning the official event QR code using your dashboard camera.</p>
+                        </div>
+                        <div class="timeline-journey-item">
+                            <span class="text-secondary fw-bold small d-block mb-1">Step 04</span>
+                            <h5 class="fw-bold text-dark mb-1">Accrue XP & Reputation</h5>
+                            <p class="text-muted small mb-0">Earn Reputation Points and unlock special badges (Bronze, Silver, Gold, Platinum) as you complete drives.</p>
+                        </div>
+                        <div class="timeline-journey-item">
+                            <span class="text-secondary fw-bold small d-block mb-1">Step 05</span>
+                            <h5 class="fw-bold text-dark mb-1">Get Verified Certificate</h5>
+                            <p class="text-muted small mb-0">Generate a secure digital certificate PDF carrying an official verification registry number.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Top Volunteers Leaderboard -->
+    <section class="py-5 bg-white position-relative z-1">
+        <div class="container py-4">
+            <div class="row mb-5 justify-content-center text-center reveal-element">
+                <div class="col-lg-7">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small d-block mb-2">Recognition</span>
+                    <h2 class="display-6 fw-bold mb-3" style="font-family: var(--font-heading);">Volunteer Leaderboard</h2>
+                    <p class="text-muted lead fs-6">Recognizing our top change-makers based on reputation score and service hours.</p>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center reveal-element">
+                <div class="col-lg-9">
+                    <div class="table-responsive rounded-4 border shadow-sm">
+                        <table class="table table-hover align-middle mb-0" style="background-color: var(--np-white);">
+                            <thead class="bg-light">
+                                <tr style="background-color: var(--np-light);">
+                                    <th class="ps-4 py-3 text-muted fw-bold small text-uppercase" style="width: 100px;">Rank</th>
+                                    <th class="py-3 text-muted fw-bold small text-uppercase">Volunteer</th>
+                                    <th class="py-3 text-muted fw-bold small text-uppercase text-center">Tier</th>
+                                    <th class="py-3 text-muted fw-bold small text-uppercase text-center">Drives</th>
+                                    <th class="py-3 text-muted fw-bold small text-uppercase text-center">Hours</th>
+                                    <th class="pe-4 py-3 text-muted fw-bold small text-uppercase text-end">XP Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for vol in top_volunteers %}
+                                    <tr class="leaderboard-row">
+                                        <td class="ps-4 py-3.5">
+                                            {% if forloop.counter <= 3 %}
+                                                <span class="rank-badge rank-badge-{{ forloop.counter }}">{{ forloop.counter }}</span>
+                                            {% else %}
+                                                <span class="text-muted fw-bold ms-2">{{ forloop.counter }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="py-3.5">
+                                            <div class="d-flex align-items-center gap-3">
+                                                {% if vol.user.profile.profile_photo %}
+                                                    <img src="{{ vol.user.profile.profile_photo.url }}" class="rounded-circle object-fit-cover" style="width: 38px; height: 38px; border: 1.5px solid var(--np-gray-light);">
+                                                {% else %}
+                                                    <div class="rounded-circle bg-primary-light text-primary d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; font-weight: 700; font-size: 0.85rem;">
+                                                        {{ vol.user.first_name|slice:":1"|upper }}
+                                                    </div>
+                                                {% endif %}
+                                                <div>
+                                                    <h6 class="fw-bold text-dark mb-0.5" style="font-size: 0.9rem;">{{ vol.user.get_full_name }}</h6>
+                                                    <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>{{ vol.city }}, {{ vol.state }}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 text-center">
+                                            <span class="badge rounded-pill px-2.5 py-1 fw-bold small" style="background-color: {{ vol.reputation_tier_color }}15; color: {{ vol.reputation_tier_color }};">
+                                                {{ vol.reputation_tier }}
+                                            </span>
+                                        </td>
+                                        <td class="py-3.5 text-center fw-semibold text-dark">{{ vol.completed_events_count }}</td>
+                                        <td class="py-3.5 text-center fw-semibold text-dark">{{ vol.total_hours|floatformat:"1" }}</td>
+                                        <td class="pe-4 py-3.5 text-end fw-bold text-primary" style="font-family: var(--font-stats);">
+                                            {{ vol.reputation_points }} XP
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">No active volunteer logs yet.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Photo Gallery -->
+    <section class="py-5 position-relative z-1" style="background-color: var(--np-light);">
+        <div class="container py-4">
+            <div class="row mb-5 justify-content-center text-center reveal-element">
+                <div class="col-lg-7">
+                    <span class="text-secondary fw-bold text-uppercase tracking-wide small d-block mb-2">Moments</span>
+                    <h2 class="display-6 fw-bold mb-3" style="font-family: var(--font-heading);">Campaign Gallery</h2>
+                    <p class="text-muted lead fs-6">Capturing active volunteer participation and real impacts on communities.</p>
+                </div>
+            </div>
+            
+            <div class="row g-3 reveal-element">
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Weekly Food Distribution</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Literacy Camp for Slum Children</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Tree Planting Drive, Delhi</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Free Diagnostic Health Camp</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Winter Blanket Distribution</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="height: 250px;">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" class="w-100 h-100 object-fit-cover hover-grow">
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-3">
+                            <h6 class="fw-bold mb-0 small">Digital Literacy Class</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Testimonials -->
+    <section class="py-5 bg-white position-relative z-1">
+        <div class="container py-4">
+            <div class="row mb-5 justify-content-center text-center reveal-element">
+                <div class="col-lg-7">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small d-block mb-2">Voices</span>
+                    <h2 class="display-6 fw-bold mb-3" style="font-family: var(--font-heading);">Volunteer Testimonials</h2>
+                    <p class="text-muted lead fs-6">Hear direct stories of service experiences from our active coordinators.</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 reveal-element">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm bg-light border-light h-100 d-flex flex-column justify-content-between hover-grow">
+                        <div>
+                            <div class="text-warning mb-3" style="color: var(--np-accent) !important;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-muted small mb-4" style="line-height: 1.6;">
+                                "Volunteering for NayePankh's education drives has changed my outlook completely. Seeing the spark in slum children when they learn to count makes every trip worthy."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-teal text-white fw-bold d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: var(--np-primary); font-size: 0.85rem;">AS</div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0.5" style="font-size: 0.85rem;">Anjali Sharma</h6>
+                                <span class="text-muted small" style="font-size: 0.75rem;">Delhi University Chapter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm bg-light border-light h-100 d-flex flex-column justify-content-between hover-grow">
+                        <div>
+                            <div class="text-warning mb-3" style="color: var(--np-accent) !important;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-muted small mb-4" style="line-height: 1.6;">
+                                "The transparent points and hours logging system on the dashboard makes volunteering highly encouraging. I can print verified PDFs to support my academic portfolio."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-teal text-white fw-bold d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: var(--np-primary); font-size: 0.85rem;">VK</div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0.5" style="font-size: 0.85rem;">Vikram Kapoor</h6>
+                                <span class="text-muted small" style="font-size: 0.75rem;">Noida Chapter Coordinator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm bg-light border-light h-100 d-flex flex-column justify-content-between hover-grow">
+                        <div>
+                            <div class="text-warning mb-3" style="color: var(--np-accent) !important;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <p class="text-muted small mb-4" style="line-height: 1.6;">
+                                "Being part of tree plantation drives has allowed me to contribute actively to Noida's ecology. Meeting like-minded peers who care about climate has been fantastic."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-teal text-white fw-bold d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: var(--np-primary); font-size: 0.85rem;">RD</div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0.5" style="font-size: 0.85rem;">Rohan Das</h6>
+                                <span class="text-muted small" style="font-size: 0.75rem;">Ecology Lead Volunteer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Contact & Donation CTA -->
+    <section class="py-5 position-relative z-1" style="background-color: var(--np-light);">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-6 reveal-element">
+                    <div class="card-custom border-0 shadow-lg text-white p-5 h-100 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, var(--np-primary) 0%, #047857 100%); border-radius: 24px;">
+                        <h3 class="fw-bold text-white mb-4"><i class="fa-solid fa-heart-circle-check me-2 text-warning" style="color: var(--np-accent) !important;"></i>Support Our Campaigns</h3>
+                        <p class="text-white-50 mb-4">
+                            NayePankh Foundation conducts daily nutrition and supply drives relying on micro-donations. Your contribution directly funds books, food rations, and diagnostic camp kits.
+                        </p>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-4 border border-white border-opacity-10 mb-4">
+                            <h6 class="fw-bold text-white mb-3">Bank Transfer Details</h6>
+                            <ul class="list-unstyled mb-0 text-white-50 small">
+                                <li class="mb-2"><span class="text-white fw-semibold">Account Name:</span> NayePankh Foundation</li>
+                                <li class="mb-2"><span class="text-white fw-semibold">Account Number:</span> 50200054321234</li>
+                                <li class="mb-2"><span class="text-white fw-semibold">IFSC Code:</span> HDFC0001203</li>
+                                <li><span class="text-white fw-semibold">UPI ID:</span> - nayepankh@hdfcbank</li>
+                            </ul>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="text-white-50 small"><i class="fa-solid fa-shield-halved me-1 text-warning" style="color: var(--np-accent) !important;"></i> 80G Tax Exemption Eligible</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 reveal-element">
+                    <div class="p-5 rounded-4 border bg-white shadow-sm" style="border-radius: 24px !important;">
+                        <h3 class="fw-bold text-dark mb-4">Send Us a Message</h3>
+                        <form action="{% url 'dashboard:home' %}" method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label text-muted small fw-semibold">Your Name</label>
+                                <input type="text" name="name" class="form-control form-control-custom" id="id_name" required placeholder="Enter full name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label text-muted small fw-semibold">Email Address</label>
+                                <input type="email" name="email" class="form-control form-control-custom" id="id_email" required placeholder="Enter email address">
+                            </div>
+                            <div class="mb-3">
+                                <label for="id_subject" class="form-label text-muted small fw-semibold">Subject</label>
+                                <input type="text" name="subject" class="form-control form-control-custom" id="id_subject" required placeholder="Subject of query">
+                            </div>
+                            <div class="mb-4">
+                                <label for="id_message" class="form-label text-muted small fw-semibold">Message</label>
+                                <textarea name="message" class="form-control form-control-custom" id="id_message" rows="4" required placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-np w-100 rounded-pill py-3 fw-bold">
+                                Send Message <i class="fa-solid fa-paper-plane ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

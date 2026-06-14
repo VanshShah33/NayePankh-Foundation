@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NayePankh Foundation - Volunteer Registration & Management System{% endblock %}</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Join NayePankh Foundation's Volunteer Registration & Management System. Make a difference by volunteering in education drives, food distributions, health camps, and more.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Top Contact Bar -->
+    <div class="text-white-50 py-2 d-none d-lg-block" style="font-size: 0.85rem; background: #0b0f19; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-4">
+                <span><i class="fa-solid fa-envelope me-2 opacity-75" style="color: var(--np-primary);"></i>support@nayepankh.org</span>
+                <span><i class="fa-solid fa-phone me-2 opacity-75" style="color: var(--np-primary);"></i>+91 800-000-0000</span>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+                <span class="opacity-75">Follow Us:</span>
+                <a href="#" class="text-white-50 text-decoration-none hover-white"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="text-white-50 text-decoration-none hover-white"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="text-white-50 text-decoration-none hover-white"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-white-50 text-decoration-none hover-white"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-2 py-lg-3 transition-all" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'dashboard:home' %}">
+                <img src="{% static 'images/logo_clean.png' %}" alt="NayePankh Logo" style="height: 60px; width: auto; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1)); transition: transform 0.3s;" class="navbar-logo-img">
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-white fs-3"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center fw-medium">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.resolver_match.view_name == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.resolver_match.view_name == 'dashboard:about' %}active{% endif %}" href="{% url 'dashboard:about' %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.resolver_match.app_name == 'events' %}active{% endif %}" href="{% url 'events:event_list' %}">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.resolver_match.view_name == 'certificates:verify_certificate' %}active{% endif %}" href="{% url 'certificates:verify_certificate' %}">Verify Certificate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.resolver_match.view_name == 'dashboard:contact' %}active{% endif %}" href="{% url 'dashboard:contact' %}">Contact Us</a>
+                    </li>
+                    
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown ms-lg-4 mt-3 mt-lg-0">
+                            <a class="nav-link d-flex align-items-center gap-2 border rounded-pill px-3 py-2 shadow-sm hover-profile-trigger" href="#" id="userProfileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(255, 255, 255, 0.05);">
+                                {% if user.profile.profile_photo %}
+                                    <img src="{{ user.profile.profile_photo.url }}" class="rounded-circle border border-2 border-primary-subtle" width="32" height="32" style="object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 32px; height: 32px; font-size: 0.9rem; font-weight: 700;">
+                                        {{ user.first_name|default:user.username|slice:":1"|upper }}
+                                    </div>
+                                {% endif %}
+                                <span class="d-none d-lg-inline fw-bold text-white">{{ user.first_name|default:user.username }}</span>
+                                <i class="fa-solid fa-chevron-down ms-1 text-white-50" style="font-size: 0.7rem;"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-3 rounded-4 p-2 navbar-dropdown-dark" aria-labelledby="userProfileDropdown" style="min-width: 240px; animation: fadeInUp 0.3s ease;">
+                                <li class="px-3 py-3 border-bottom mb-2 dropdown-header-dark rounded-top-3">
+                                    <span class="d-block small text-white-50 text-uppercase fw-bold tracking-wide">Signed in as</span>
+                                    <span class="d-block fw-bold text-white text-truncate mt-1" style="max-width: 200px;">{{ user.email }}</span>
+                                    <span class="badge mt-2 small px-2.5 py-1 rounded-pill" style="background-color: rgba(95, 82, 238, 0.2); color: #a59eff; font-weight: 600;">{{ user.profile.get_role_display|default:"Volunteer" }}</span>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item dropdown-item-dark py-2.5 d-flex align-items-center gap-3 rounded-3" href="{% url 'dashboard:index' %}">
+                                        <div class="icon-box-sm dropdown-icon-box bg-primary-glow rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;"><i class="fa-solid fa-chart-pie"></i></div>
+                                        <span class="fw-semibold">Dashboard</span>
+                                    </a>
+                                </li>
+                                {% if user.profile.role == 'volunteer' %}
+                                <li>
+                                    <a class="dropdown-item dropdown-item-dark py-2.5 d-flex align-items-center gap-3 rounded-3 mt-1" href="{% url 'volunteers:my_profile' %}">
+                                        <div class="icon-box-sm dropdown-icon-box bg-success-glow rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;"><i class="fa-solid fa-id-card"></i></div>
+                                        <span class="fw-semibold">My Profile</span>
+                                    </a>
+                                </li>
+                                {% endif %}
+                                <li><hr class="dropdown-divider-dark my-2"></li>
+                                <li>
+                                    <form action="{% url 'accounts:logout' %}" method="post" class="w-100 m-0">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item dropdown-item-dark dropdown-item-logout py-2.5 d-flex align-items-center gap-3 rounded-3 w-100 text-start">
+                                            <div class="icon-box-sm dropdown-icon-box bg-danger-glow rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;"><i class="fa-solid fa-power-off"></i></div>
+                                            <span class="fw-semibold">Logout</span>
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+                            <a class="nav-link nav-link-custom fw-bold" href="{% url 'accounts:login' %}">Log In</a>
+                        </li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a class="btn btn-primary-np rounded-pill px-4 py-2 shadow-lg fw-bold d-inline-flex align-items-center gap-2 pulse-btn" href="{% url 'accounts:register' %}">
+                                Join as Volunteer <i class="fa-solid fa-arrow-right text-white"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Message Alerts -->
+    {% if messages %}
+        <div class="container mt-4">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-sm" role="alert">
+                    {% if message.tags == 'success' %}
+                        <i class="fa-solid fa-circle-check me-2"></i>
+                    {% elif message.tags == 'warning' %}
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                    {% elif message.tags == 'error' or message.tags == 'danger' %}
+                        <i class="fa-solid fa-circle-xmark me-2"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-info me-2"></i>
+                    {% endif %}
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content Area -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Modern Professional Footer -->
+    <div class="footer-wrapper mt-5 pt-5">
+        <footer class="footer-modern pt-5 position-relative">
+            <div class="container" style="padding-top: 40px;">
+                <div class="row g-5 justify-content-between">
+                    <!-- Brand Section -->
+                    <div class="col-lg-4 col-md-6 pe-lg-5">
+                        <a href="{% url 'dashboard:home' %}" class="d-inline-block mb-4">
+                            <img src="{% static 'images/logo_clean.png' %}" alt="NayePankh Foundation" class="footer-modern-logo">
+                        </a>
+                        <p class="footer-text mb-4">Empowering underprivileged communities through targeted education drives, widespread food distribution, and impactful social awareness programs across India.</p>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Links Section -->
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="footer-heading mb-4">Explore</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="{% url 'dashboard:home' %}"><i class="fa-solid fa-chevron-right footer-link-icon"></i>Home</a></li>
+                            <li><a href="{% url 'dashboard:about' %}"><i class="fa-solid fa-chevron-right footer-link-icon"></i>About Us</a></li>
+                            <li><a href="{% url 'events:event_list' %}"><i class="fa-solid fa-chevron-right footer-link-icon"></i>Active Events</a></li>
+                            <li><a href="{% url 'certificates:verify_certificate' %}"><i class="fa-solid fa-chevron-right footer-link-icon"></i>Verify Certificate</a></li>
+                            <li><a href="{% url 'dashboard:contact' %}"><i class="fa-solid fa-chevron-right footer-link-icon"></i>Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Causes Section -->
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <h6 class="footer-heading mb-4">Our Causes</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#"><i class="fa-solid fa-book me-2" style="color: var(--np-primary);"></i>Education</a></li>
+                            <li><a href="#"><i class="fa-solid fa-bowl-food me-2" style="color: var(--np-secondary);"></i>Nutrition</a></li>
+                            <li><a href="#"><i class="fa-solid fa-tree me-2" style="color: #2d9d78;"></i>Environment</a></li>
+                            <li><a href="#"><i class="fa-solid fa-hand-holding-heart me-2" style="color: #ff4b4b;"></i>Empowerment</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Section -->
+                    <div class="col-lg-3 col-md-6">
+                        <h6 class="footer-heading mb-4">Get in Touch</h6>
+                        <ul class="list-unstyled footer-contact">
+                            <li class="d-flex align-items-start mb-3">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>Sector-62, Noida, UP, India</div>
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>+91 800-000-0000</div>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>support@nayepankh.org</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom mt-5 py-4 border-top">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0 footer-bottom-text">
+                            &copy; 2026 NayePankh Foundation. All rights reserved.
+                        </div>
+                        <div class="col-md-6 text-center text-md-end footer-bottom-text">
+                            Crafted with <i class="fa-solid fa-heart text-danger mx-1"></i> for Social Good
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("revealed");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll(".reveal-element").forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

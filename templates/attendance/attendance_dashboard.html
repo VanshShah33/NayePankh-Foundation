@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance Dashboard - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom flex-wrap gap-3">
+        <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-chart-line me-2"></i>Attendance Dashboard</h2>
+        <div>
+            <a href="{% url 'attendance:mark_attendance' %}" class="btn btn-primary-np rounded-pill px-4 me-2"><i class="fa-solid fa-clipboard-user me-1"></i>Mark Attendance</a>
+            <a href="{% url 'dashboard:index' %}" class="btn btn-outline-secondary rounded-pill px-4">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-5">
+        <div class="col-md-6">
+            <div class="card-custom p-4 border-0 bg-white shadow-sm d-flex align-items-center gap-4">
+                <div class="rounded-circle bg-primary-light text-primary p-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                    <i class="fa-solid fa-user-check fa-2x"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1">{{ present_today }}</h3>
+                    <p class="text-muted mb-0">Volunteers Present Today</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-custom p-4 border-0 bg-white shadow-sm d-flex align-items-center gap-4">
+                <div class="rounded-circle bg-success-light text-success p-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                    <i class="fa-solid fa-clipboard-check fa-2x"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1">{{ total_marked_today }}</h3>
+                    <p class="text-muted mb-0">Total Rosters Marked Today</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table of Event-Wise Attendance stats -->
+    <div class="card card-custom border-0 shadow-sm bg-white p-4">
+        <h5 class="fw-bold text-primary mb-4"><i class="fa-solid fa-list-check me-2"></i>Event-wise Participation Summary (Top 10)</h5>
+        
+        <div class="table-responsive">
+            <table class="table table-hover table-custom mb-0">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th class="text-center text-success">Present Count</th>
+                        <th class="text-center text-danger">Absent Count</th>
+                        <th class="text-center text-warning">Half-Day Count</th>
+                        <th class="text-center">Total Registered Marked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in event_stats %}
+                        <tr>
+                            <td class="fw-bold text-dark">{{ stat.event__name }}</td>
+                            <td class="text-center text-success fw-bold">{{ stat.present_count }}</td>
+                            <td class="text-center text-danger">{{ stat.absent_count }}</td>
+                            <td class="text-center text-warning">{{ stat.half_day_count }}</td>
+                            <td class="text-center fw-bold">
+                                {% widthratio stat.present_count 1 1 as p %}
+                                {% widthratio stat.absent_count 1 1 as a %}
+                                {% widthratio stat.half_day_count 1 1 as h %}
+                                {{ stat.present_count|add:stat.absent_count|add:stat.half_day_count }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">No attendance entries recorded yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

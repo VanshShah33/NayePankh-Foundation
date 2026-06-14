@@ -1,0 +1,58 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Issue Certificate - NayePankh Foundation{% endblock %}
+
+{% block breadcrumbs %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:index' %}" class="text-decoration-none">Dashboard</a></li>
+<li class="breadcrumb-item"><a href="{% url 'certificates:certificate_list' %}" class="text-decoration-none">Certificates</a></li>
+<li class="breadcrumb-item active" aria-current="page">Issue Certificate</li>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-file-signature me-2"></i>Issue Individual Certificate</h2>
+    <p class="text-muted mb-0">Generate and email an appreciation certificate for a single volunteer.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-custom border-0 shadow-sm bg-white p-4">
+            <form action="{% url 'certificates:generate_certificate' %}" method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="event_id" class="form-label fw-bold small">1. Select Campaign</label>
+                    <select name="event_id" id="event_id" class="form-select form-control-custom" required>
+                        <option value="">-- Choose Campaign --</option>
+                        {% for evt in events %}
+                            <option value="{{ evt.id }}">{{ evt.name }} ({{ evt.date }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="volunteer_id" class="form-label fw-bold small">2. Select Active Volunteer</label>
+                    <select name="volunteer_id" id="volunteer_id" class="form-select form-control-custom" required>
+                        <option value="">-- Choose Volunteer --</option>
+                        {% for vol in volunteers %}
+                            <option value="{{ vol.user.id }}">{{ vol.user.get_full_name }} ({{ vol.volunteer_id }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="alert alert-warning border-0 rounded-3 small mb-4">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                    <b>Important Note:</b> Certificates can only be successfully generated if the selected volunteer is registered and marked as <b>Completed</b> for the chosen campaign.
+                </div>
+                
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="{% url 'certificates:certificate_list' %}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary-np rounded-pill px-5">
+                        <i class="fa-solid fa-award me-1"></i>Issue & Email Certificate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

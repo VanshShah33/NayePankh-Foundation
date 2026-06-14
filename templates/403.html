@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}403 Forbidden - Permission Denied - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card border-0 shadow-lg p-5 bg-white rounded-4">
+                <div class="mb-4">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle animate-pulse" style="width: 100px; height: 100px;">
+                        <i class="fa-solid fa-ban fa-4x"></i>
+                    </span>
+                </div>
+                <h1 class="fw-bold mb-2 text-dark">403 - Access Denied</h1>
+                <p class="lead text-muted mb-4">You do not have the required authorization or credentials to access this system area.</p>
+                
+                {% if user.is_authenticated %}
+                    <div class="alert alert-secondary border-0 small text-start mb-4">
+                        <i class="fa-solid fa-user-shield me-2 text-danger"></i>Your active profile role is: <b>{{ user.profile.get_role_display }}</b>.
+                    </div>
+                {% endif %}
+                
+                <div class="d-flex gap-2 justify-content-center">
+                    <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary rounded-pill px-4"><i class="fa-solid fa-home me-1"></i>Go Home</a>
+                    <a href="{% url 'dashboard:index' %}" class="btn btn-primary-np rounded-pill px-4"><i class="fa-solid fa-gauge-high me-1"></i>My Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

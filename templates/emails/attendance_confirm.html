@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Attendance Confirmation - NayePankh Foundation</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px;">
+    <div style="max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+        <div style="background-color: #0056b3; padding: 20px; text-align: center; color: white;">
+            <h1 style="margin: 0; font-size: 24px;">Attendance Confirmed</h1>
+        </div>
+        <div style="padding: 20px;">
+            <p>Dear {{ user.first_name }},</p>
+            <p>This is to confirm that you have successfully <b>{{ action }}</b> for the event <b>"{{ event.name }}"</b>.</p>
+            <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 15px; margin: 20px 0;">
+                <p style="margin: 5px 0;"><b>Event:</b> {{ event.name }}</p>
+                <p style="margin: 5px 0;"><b>Action:</b> {{ action|title }}</p>
+                <p style="margin: 5px 0;"><b>Time:</b> {{ time|date:"Y-m-d H:i:s" }}</p>
+                {% if total_hours %}
+                <p style="margin: 5px 0;"><b>Total Volunteered Hours:</b> {{ total_hours }} hours</p>
+                {% endif %}
+            </div>
+            <p>Thank you for your valuable time and contribution to the NayePankh Foundation!</p>
+            <p>Warm regards,<br><b>NayePankh Foundation Team</b></p>
+        </div>
+        <div style="background-color: #f8fafc; padding: 15px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
+            NayePankh Foundation Volunteer Portal
+        </div>
+    </div>
+</body>
+</html>

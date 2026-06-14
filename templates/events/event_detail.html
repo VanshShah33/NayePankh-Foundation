@@ -1,0 +1,397 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.name }} - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Breadcrumb / Back Navigation -->
+    <div class="mb-4 reveal-element">
+        <a href="{% url 'events:event_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3"><i class="fa-solid fa-arrow-left me-1"></i>Back to Campaigns</a>
+    </div>
+
+    <!-- Hero Banner section -->
+    <div class="card card-custom border-0 shadow-sm mb-5 bg-white rounded-4 overflow-hidden reveal-element">
+        {% if event.banner %}
+            <div style="background-image: url('{{ event.banner.url }}'); background-size: cover; background-position: center; height: 380px;"></div>
+        {% else %}
+            <!-- Fallback NayePankh Volunteer Campaign Image -->
+            <div style="background-image: url('https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1284,fit=crop/YKbL494Mv8Ip3qgy/1-YD0yJ4erqEIN3ZWV.jpeg'); background-size: cover; background-position: center; height: 380px;"></div>
+        {% endif %}
+        
+        <div class="p-4 p-md-5 position-relative">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1.5 mb-2 fw-bold text-uppercase tracking-wide" style="font-size: 0.75rem;">{{ event.get_category_display }}</span>
+                    <h1 class="display-5 fw-extrabold text-dark mb-1" style="letter-spacing: -1px;">{{ event.name }}</h1>
+                    <p class="text-muted mb-0">Organized by: <b class="text-dark">{{ event.organizer_name }}</b></p>
+                </div>
+                <div class="text-md-end">
+                    <span class="badge badge-{{ event.status }} px-4 py-2.5 fs-6 rounded-pill text-uppercase shadow-sm fw-bold">
+                        {{ event.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            
+            <p class="lead text-muted mb-0 mt-4" style="font-size: 1.1rem; line-height: 1.7;">{{ event.description|linebreaksbr }}</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Event logistics and stats -->
+        <div class="col-lg-8">
+            <!-- Recruitment Progress Tracker -->
+            <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white mb-4 reveal-element">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 text-dark">Recruitment Status</h5>
+                    <span class="fw-bold text-primary" id="fillPercentageText">0% Filled</span>
+                </div>
+                <div class="progress mb-2" style="height: 14px; border-radius: 8px; background-color: var(--np-primary-light);">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="recruitmentProgressBar" role="progressbar" style="width: 0%; border-radius: 8px;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div class="d-flex justify-content-between text-muted small fw-medium mt-1">
+                    <span>{{ registrations.count }} Registered</span>
+                    <span>Goal: {{ event.required_volunteers }} Volunteers</span>
+                </div>
+            </div>
+
+            <!-- Campaign Logistics Card -->
+            <div class="card card-custom p-4 p-md-5 border-0 shadow-sm bg-white mb-4 reveal-element">
+                <h4 class="fw-bold mb-4 text-gradient"><i class="fa-solid fa-circle-info me-2 text-primary"></i>Campaign Logistics</h4>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-primary-glow text-primary p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                            <i class="fa-solid fa-calendar-day fa-lg text-primary"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">Date of Event</span>
+                            <h6 class="fw-bold mb-0 text-dark">{{ event.date }}</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-success-glow text-success p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                            <i class="fa-solid fa-clock fa-lg text-success"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">Timings</span>
+                            <h6 class="fw-bold mb-0 text-dark">{{ event.start_time }} to {{ event.end_time }}</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-danger-glow text-danger p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                            <i class="fa-solid fa-map-location-dot fa-lg text-danger"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">City/Location</span>
+                            <h6 class="fw-bold mb-0 text-dark">{{ event.location }}</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-primary-glow text-primary p-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                            <i class="fa-solid fa-users fa-lg text-primary"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">Required Capacity</span>
+                            <h6 class="fw-bold mb-0 text-dark">{{ event.required_volunteers }} Volunteers</h6>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4 border-top pt-3">
+                        <span class="text-muted small d-block">Detailed Assembly Point</span>
+                        <p class="fw-bold mb-0 text-dark"><i class="fa-solid fa-location-arrow text-primary me-2"></i>{{ event.address }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin list of assigned volunteers -->
+            {% if is_admin %}
+                <div class="card card-custom border-0 shadow-sm bg-white mb-4 reveal-element">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-users-gear me-2"></i>Assigned Volunteer Roster</h5>
+                        <span class="badge bg-primary rounded-pill px-3 py-1.5 fw-bold">{{ registrations.count }} Registered</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-custom mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>ID</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for reg in registrations %}
+                                        <tr>
+                                            <td class="fw-semibold">{{ reg.volunteer.get_full_name }}</td>
+                                            <td class="small text-muted">{{ reg.volunteer.volunteer_profile.volunteer_id }}</td>
+                                            <td>
+                                                <span class="badge badge-{% if reg.status == 'assigned' %}assigned{% elif reg.status == 'pending' %}pending{% elif reg.status == 'completed' %}completed{% else %}cancelled{% endif %} rounded-pill px-3 py-1.5 fw-bold">
+                                                    {{ reg.get_status_display }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <form action="{% url 'events:event_assign_volunteers' event.pk %}" method="post" class="d-inline-flex gap-1">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="volunteer_id" value="{{ reg.volunteer.pk }}">
+                                                    
+                                                    {% if reg.status == 'pending' %}
+                                                        <button type="submit" name="action" value="approve" class="btn btn-success btn-sm py-1.5 px-2.5 rounded-pill"><i class="fa-solid fa-check me-1"></i> Approve</button>
+                                                        <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm py-1.5 px-2.5 rounded-pill"><i class="fa-solid fa-xmark me-1"></i> Reject</button>
+                                                    {% elif reg.status == 'assigned' %}
+                                                        <button type="submit" name="action" value="complete" class="btn btn-outline-success btn-sm py-1.5 px-2.5 rounded-pill"><i class="fa-solid fa-circle-check me-1"></i> Complete</button>
+                                                        <button type="submit" name="action" value="remove" class="btn btn-outline-danger btn-sm py-1.5 px-2.5 rounded-pill"><i class="fa-solid fa-trash-can me-1"></i> Remove</button>
+                                                    {% elif reg.status == 'completed' %}
+                                                        <!-- Generate Certificate button for each completed volunteer -->
+                                                        <form action="{% url 'certificates:generate_certificate' %}" method="post" class="d-inline">
+                                                            {% csrf_token %}
+                                                            <input type="hidden" name="event_id" value="{{ event.pk }}">
+                                                            <input type="hidden" name="volunteer_id" value="{{ reg.volunteer.pk }}">
+                                                            <button type="submit" class="btn btn-primary btn-sm py-1.5 px-2.5 rounded-pill"><i class="fa-solid fa-award me-1"></i> Issue Certificate</button>
+                                                        </form>
+                                                    {% endif %}
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center py-4 text-muted">No volunteers have applied yet.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Volunteer Recommendation Panel -->
+                <div class="card card-custom border-0 shadow-sm bg-white mb-4 reveal-element">
+                    <div class="card-header-custom">
+                        <h5 class="fw-bold mb-0 text-dark" style="font-family: var(--font-heading); font-size: 1.05rem; color: var(--np-primary) !important;"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>AI Volunteer Recommendation System</h5>
+                        <p class="text-muted small mb-0 mt-1">Recommended active candidates matching this event's category, location, and key credentials.</p>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            {% for rec in recommendations %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center py-3 border-light">
+                                    <div>
+                                        <h6 class="fw-bold mb-1 text-dark">{{ rec.profile.user.get_full_name }} <span class="badge bg-success-subtle text-success small ms-2">{{ rec.score }} Match Score</span></h6>
+                                        <p class="text-muted small mb-1">ID: {{ rec.profile.volunteer_id }} | City: {{ rec.profile.city }}</p>
+                                        <p class="text-muted small mb-0">Skills: <span class="text-teal" style="color: var(--np-primary); font-weight: 500;">{{ rec.profile.skills|truncatechars:45 }}</span></p>
+                                    </div>
+                                    <form action="{% url 'events:event_assign_volunteers' event.pk %}" method="post" class="m-0">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="volunteer_id" value="{{ rec.profile.user.pk }}">
+                                        <button type="submit" name="action" value="assign" class="btn btn-success btn-sm rounded-pill px-3" style="font-size: 0.75rem;">
+                                            <i class="fa-solid fa-plus me-1"></i>Assign
+                                        </button>
+                                    </form>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-center py-4 text-muted small border-light">No suitable recommendations found.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Feedback & reviews list -->
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white reveal-element">
+                <h5 class="fw-bold mb-3 text-dark border-bottom pb-2" style="font-family: var(--font-heading); font-size: 1.05rem; color: var(--np-primary) !important;"><i class="fa-solid fa-comment-dots me-2"></i>Volunteer Feedback ({{ feedbacks.count }})</h5>
+                {% for feed in feedbacks %}
+                    <div class="pb-3 mb-3 border-bottom last-border-0 border-light">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h6 class="fw-bold mb-0 text-dark">{{ feed.registration.volunteer.get_full_name }}</h6>
+                            <span class="text-warning">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= feed.rating %}
+                                        <i class="fa-solid fa-star small"></i>
+                                    {% else %}
+                                        <i class="fa-regular fa-star small"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-0">"{{ feed.review|default:'No comments' }}"</p>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small mb-0">No feedback submitted for this event yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Right Sidebar panel -->
+        <div class="col-lg-4">
+            <!-- Volunteer Action Card -->
+            {% if not is_admin %}
+                <div class="card card-custom p-4 border-0 shadow-sm bg-white text-center mb-4 reveal-element">
+                    <h5 class="fw-bold mb-3 text-dark">Apply to Participate</h5>
+                    {% if user.is_authenticated %}
+                        {% if has_registered %}
+                            <div class="p-3 bg-light border rounded-3 mb-3">
+                                <span class="d-block small text-muted mb-1">Registration Status:</span>
+                                <h5 class="fw-bold badge badge-{% if user_registration.status == 'assigned' %}assigned{% elif user_registration.status == 'pending' %}pending{% elif user_registration.status == 'completed' %}completed{% else %}cancelled{% endif %} px-3 py-2 fs-6 rounded-pill">
+                                    {{ user_registration.get_status_display }}
+                                </h5>
+                            </div>
+                            
+                            <!-- Submit Feedback form if Completed -->
+                            {% if user_registration.status == 'completed' and not user_registration.feedback %}
+                                <hr>
+                                <h6 class="fw-bold mb-3 text-success">Submit Event Feedback</h6>
+                                <form action="{% url 'events:submit_feedback' event.pk %}" method="post">
+                                    {% csrf_token %}
+                                    <div class="mb-3 text-start">
+                                        <label for="id_rating" class="form-label small fw-bold">Rating</label>
+                                        <select name="rating" id="id_rating" class="form-select form-control-custom">
+                                            <option value="5">5 Stars (Excellent)</option>
+                                            <option value="4">4 Stars (Good)</option>
+                                            <option value="3">3 Stars (Average)</option>
+                                            <option value="2">2 Stars (Poor)</option>
+                                            <option value="1">1 Star (Very Poor)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3 text-start">
+                                        <label for="id_review" class="form-label small fw-bold">Review Message</label>
+                                        <textarea name="review" id="id_review" rows="3" class="form-control form-control-custom" placeholder="Share your experience..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-secondary-np w-100 rounded-pill py-2.5">Submit Feedback</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            {% if event.status == 'upcoming' %}
+                                <form action="{% url 'events:event_apply' event.pk %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-primary-np w-100 py-3 rounded-pill pulse-btn">
+                                        <i class="fa-solid fa-paper-plane me-2"></i>Apply as Volunteer
+                                    </button>
+                                </form>
+                            {% else %}
+                                <div class="alert alert-secondary mb-0">This drive is no longer accepting volunteer registrations.</div>
+                            {% endif %}
+                        {% endif %}
+                    {% else %}
+                        <p class="text-muted small mb-3">Please sign in to register and volunteer for NayePankh campaigns.</p>
+                        <a href="{% url 'accounts:login' %}" class="btn btn-primary-np w-100 rounded-pill py-2.5 text-decoration-none">Login to Apply</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <!-- Interactive Quick Tools Card -->
+            <div class="card card-custom p-4 border-0 shadow-sm bg-white mb-4 reveal-element">
+                <h5 class="fw-bold mb-3 text-dark">Campaign Tools</h5>
+                
+                <!-- Add to Google Calendar -->
+                <a href="#" id="googleCalendarLink" target="_blank" class="btn btn-light w-100 rounded-pill py-2.5 mb-3 d-flex align-items-center justify-content-center gap-2 border text-dark fw-semibold" style="font-size: 0.9rem;">
+                    <i class="fa-solid fa-calendar-plus text-primary"></i> Add to Google Calendar
+                </a>
+                
+                <!-- Share drive link -->
+                <div class="border-top pt-3 mt-1">
+                    <span class="d-block small fw-bold text-muted text-uppercase tracking-wide mb-2 text-start">Share Campaign Link</span>
+                    <div class="input-group">
+                        <input type="text" id="shareUrlInput" class="form-control form-control-custom small" style="background-color: var(--np-light); font-size: 0.85rem;" readonly value="{{ request.scheme }}://{{ request.get_host }}{% url 'events:event_detail' event.pk %}">
+                        <button type="button" class="btn btn-primary" id="copyShareUrlBtn" style="border-radius: 0 12px 12px 0;">
+                            <i class="fa-solid fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin QR Code console -->
+            {% if is_admin %}
+                <div class="card card-custom p-4 border-0 shadow-sm bg-white text-center mb-4 reveal-element">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-qrcode me-2"></i>Event Attendance QR</h5>
+                    <p class="text-muted small">Volunteers scan this QR code on site to mark check-in/out.</p>
+                    
+                    {% if event.qr_code_image %}
+                        <div class="qr-container my-3 mx-auto shadow-sm">
+                            <img src="{{ event.qr_code_image.url }}" class="img-fluid" alt="QR Code" style="max-width: 180px;">
+                        </div>
+                        <a href="{{ event.qr_code_image.url }}" class="btn btn-outline-primary btn-sm rounded-pill w-100 py-2.5" download><i class="fa-solid fa-download me-1"></i>Download QR Code Image</a>
+                    {% else %}
+                        <p class="text-danger small">Failed to generate QR Code.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Admin Action buttons -->
+                <div class="card card-custom p-4 border-0 shadow-sm bg-white mb-4 reveal-element">
+                    <h5 class="fw-bold mb-3 text-primary">Manage Event</h5>
+                    <a href="{% url 'events:event_edit' event.pk %}" class="btn btn-outline-primary w-100 rounded-pill mb-2 py-2.5 text-decoration-none"><i class="fa-solid fa-pen me-1"></i>Edit Campaign Details</a>
+                    
+                    <form action="{% url 'events:event_delete' event.pk %}" method="post" onsubmit="return confirm('Are you sure you want to delete this event?');" class="mt-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger w-100 rounded-pill py-2.5"><i class="fa-solid fa-trash-can me-1"></i>Delete Event</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Calculate recruitment progress
+    const registeredCount = parseInt("{{ registrations.count|default:0 }}");
+    const requiredCount = parseInt("{{ event.required_volunteers|default:1 }}");
+    const percentage = Math.min(Math.round((registeredCount / requiredCount) * 100), 100);
+    
+    const progressBar = document.getElementById("recruitmentProgressBar");
+    const percentageText = document.getElementById("fillPercentageText");
+    
+    if (progressBar && percentageText) {
+        setTimeout(() => {
+            progressBar.style.width = percentage + "%";
+            progressBar.setAttribute("aria-valuenow", percentage);
+            percentageText.innerText = percentage + "% Filled";
+        }, 300);
+    }
+
+    // Google Calendar pre-filled URL generator
+    const googleCalendarBtn = document.getElementById("googleCalendarLink");
+    if (googleCalendarBtn) {
+        const eventTitle = encodeURIComponent("{{ event.name|escapejs }} - NayePankh Campaign");
+        const eventDesc = encodeURIComponent("Join this volunteer campaign. Details: {{ event.description|escapejs }}");
+        const eventLoc = encodeURIComponent("{{ event.address|escapejs }}, {{ event.location|escapejs }}");
+        
+        const rawDate = "{{ event.date|date:'Ymd' }}";
+        const startTime = "{{ event.start_time|time:'His' }}" || "090000";
+        const endTime = "{{ event.end_time|time:'His' }}" || "130000";
+        
+        const gCalUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=${rawDate}T${startTime}/${rawDate}T${endTime}&details=${eventDesc}&location=${eventLoc}&sf=true&output=xml`;
+        googleCalendarBtn.setAttribute("href", gCalUrl);
+    }
+
+    // Copy campaign link quick tool
+    const copyBtn = document.getElementById("copyShareUrlBtn");
+    const copyInput = document.getElementById("shareUrlInput");
+    if (copyBtn && copyInput) {
+        copyBtn.addEventListener("click", function () {
+            copyInput.select();
+            copyInput.setSelectionRange(0, 99999); // For mobile
+            navigator.clipboard.writeText(copyInput.value).then(() => {
+                const icon = this.querySelector("i");
+                icon.className = "fa-solid fa-circle-check text-white";
+                
+                const originalBg = this.style.backgroundColor;
+                this.style.backgroundColor = "#2d9d78"; // Success green
+                
+                setTimeout(() => {
+                    icon.className = "fa-solid fa-copy";
+                    this.style.backgroundColor = originalBg;
+                }, 1500);
+            }).catch(err => {
+                console.error("Clipboard copy failed: ", err);
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

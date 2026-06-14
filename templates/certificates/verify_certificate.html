@@ -1,0 +1,421 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Verify Certificate Authenticity - NayePankh Foundation{% endblock %}
+
+{% block extra_head %}
+<!-- Special Typography for Certificate -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,600;1,700&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    /* Premium Certificate Replica Styling */
+    .certificate-container {
+        max-width: 850px;
+        margin: 0 auto;
+        background: #fff;
+        border: 16px double #c5a880; /* Double Gold Border */
+        padding: 45px 55px;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        background-image: 
+            radial-gradient(circle at 50% 50%, rgba(253, 251, 245, 0.6) 0%, rgba(255, 255, 255, 1) 100%),
+            url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="48" fill="none" stroke="%23f7f4eb" stroke-width="1.5"/></svg>');
+    }
+    
+    .cert-corner-decor {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border: 2px solid #c5a880;
+        pointer-events: none;
+    }
+    .cert-top-left { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+    .cert-top-right { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+    .cert-bottom-left { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+    .cert-bottom-right { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+    .cert-header {
+        font-family: 'Cinzel', serif;
+        color: #1a2a4a;
+        letter-spacing: 4px;
+        font-weight: 700;
+        font-size: 1.9rem;
+    }
+    
+    .cert-subtitle {
+        font-family: 'Outfit', sans-serif;
+        color: #64748b;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .cert-presentation {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        color: #8b6e4b;
+        font-size: 1.25rem;
+    }
+    
+    .cert-recipient-name {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4rem;
+        color: var(--np-primary);
+        text-shadow: 1px 1px 2px rgba(95, 82, 238, 0.15);
+        margin: 10px 0;
+        line-height: 1.1;
+        display: inline-block;
+        border-bottom: 2px solid #e2e8f0;
+        padding: 0 45px;
+    }
+    
+    .cert-body-text {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #334155;
+        max-width: 660px;
+        margin: 0 auto;
+    }
+    
+    .cert-seal-box {
+        position: relative;
+        display: inline-block;
+        width: 120px;
+        height: 120px;
+        margin-top: 15px;
+    }
+    
+    .cert-gold-seal {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, #fbe8af 0%, #d4af37 60%, #aa8210 100%);
+        border-radius: 50%;
+        border: 4px double #fff;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-8deg);
+        color: #fff;
+        font-family: 'Cinzel', serif;
+        font-size: 0.65rem;
+        font-weight: bold;
+        line-height: 1.3;
+        text-align: center;
+        text-transform: uppercase;
+        border-style: dotted;
+        position: relative;
+    }
+    
+    .cert-gold-seal i {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    .cert-ribbon-left, .cert-ribbon-right {
+        position: absolute;
+        width: 24px;
+        height: 70px;
+        background: #aa8210;
+        top: 90px;
+        z-index: 1;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    
+    .cert-ribbon-left {
+        left: 20px;
+        transform: rotate(25deg);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    }
+    
+    .cert-ribbon-right {
+        right: 20px;
+        transform: rotate(-25deg);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    }
+    
+    .cert-signature-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #64748b;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+    }
+    
+    .cert-signature-name {
+        font-family: 'Great Vibes', cursive;
+        font-size: 2.2rem;
+        color: #1e293b;
+        margin-bottom: -5px;
+        line-height: 0.9;
+    }
+    
+    .verification-success-alert {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+    
+    .verification-fail-alert {
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+    
+    .pulse-glow-check {
+        animation: pulseCheck 2s infinite;
+    }
+    
+    @keyframes pulseCheck {
+        0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+    }
+    
+    @keyframes pulseCross {
+        0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(220, 53, 69, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+
+    .pulse-glow-cross {
+        animation: pulseCross 2s infinite;
+    }
+
+    @media (max-width: 768px) {
+        .certificate-container {
+            padding: 30px 20px;
+            border-width: 10px;
+        }
+        .cert-recipient-name {
+            font-size: 2.6rem;
+            padding: 0 10px;
+        }
+        .cert-header {
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+        }
+        .cert-body-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .cert-seal-box {
+            width: 100px;
+            height: 100px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="position-relative overflow-hidden pb-5" style="background-color: var(--np-light);">
+    
+    <!-- Premium Header Section -->
+    <section class="position-relative z-1 mb-5" style="background: linear-gradient(135deg, var(--np-dark) 0%, #111827 100%); padding-top: 80px; padding-bottom: 120px;">
+        <div class="container position-relative z-1 text-center reveal-element">
+            <div class="icon-box-sm bg-white text-primary rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center shadow-lg" style="width: 70px; height: 70px;">
+                <i class="fa-solid fa-shield-halved fa-2x" style="color: var(--np-primary);"></i>
+            </div>
+            <h1 class="display-5 fw-extrabold text-white mb-3" style="font-family: var(--font-heading); letter-spacing: -1px;">Certificate Registry</h1>
+            <p class="lead text-white opacity-75 col-lg-6 mx-auto mb-0" style="font-size: 1.1rem; line-height: 1.7;">
+                Verify the authenticity of NayePankh Foundation volunteer certificates securely using our official registry.
+            </p>
+        </div>
+    </section>
+
+    <div class="container position-relative z-1" style="margin-top: -80px;">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <!-- Search Card -->
+                <div class="card card-custom p-4 p-md-5 border-0 shadow-lg bg-white rounded-4 text-center mb-5 reveal-element">
+                    <h3 class="fw-bold mb-3 text-dark">Check Verification Code</h3>
+                    <p class="text-muted small mb-4 col-md-9 mx-auto" style="line-height: 1.6;">Enter the 8-character verification code or certificate serial number printed on the document to check its valid status.</p>
+                    
+                    <form method="get" action="{% url 'certificates:verify_certificate' %}">
+                        <div class="input-group mb-2 shadow-sm" style="border-radius: 50px; overflow: hidden; border: 2px solid var(--np-primary-light);">
+                            <input type="text" name="code" class="form-control border-0 text-center fw-bold text-uppercase py-3 ps-4" placeholder="e.g. NP-CERT-2026-00001 or F24A7D" value="{{ code }}" required style="font-size: 1.1rem; letter-spacing: 2px; color: var(--np-primary);">
+                            <button type="submit" class="btn btn-primary-np px-5 fw-bold text-uppercase tracking-wide" style="border-radius: 0;">Verify</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Verification Results -->
+                {% if searched %}
+                    {% if certificate %}
+                        <!-- Valid Certificate Results -->
+                        <div class="reveal-element">
+                            <!-- Verification Banner -->
+                            <div class="alert verification-success-alert rounded-4 p-4 mb-4 shadow-sm d-flex align-items-center gap-3">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center pulse-glow-check" style="width: 48px; height: 48px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-check fs-5"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Verification Successful</h5>
+                                    <p class="mb-0 small opacity-90">This document is officially registered and recognized by NayePankh Foundation.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Digital Certificate Frame Replica -->
+                            <div class="certificate-container mb-5">
+                                <div class="cert-corner-decor cert-top-left"></div>
+                                <div class="cert-corner-decor cert-top-right"></div>
+                                <div class="cert-corner-decor cert-bottom-left"></div>
+                                <div class="cert-corner-decor cert-bottom-right"></div>
+                                
+                                <div class="text-center mb-4">
+                                    <img src="{% static 'images/logo_clean.png' %}" alt="NayePankh Logo" style="height: 75px; width: auto; filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.08));">
+                                    <div class="cert-subtitle mt-3 text-uppercase">NayePankh Foundation</div>
+                                    <div class="cert-header mt-2">CERTIFICATE OF APPRECIATION</div>
+                                </div>
+                                
+                                <div class="text-center my-3">
+                                    <span class="cert-presentation">This certificate is proudly presented to</span>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <h2 class="cert-recipient-name">{{ certificate.volunteer.get_full_name|upper }}</h2>
+                                </div>
+                                
+                                <div class="text-center my-4">
+                                    <p class="cert-body-text">
+                                        for outstanding dedication and selfless service as a Volunteer during the campaign 
+                                        <strong>"{{ certificate.event.name }}"</strong> conducted by NayePankh Foundation. 
+                                        Their contribution of <strong>{{ certificate.total_hours }} hours</strong> has played an integral role in driving social change and empowering lives.
+                                    </p>
+                                </div>
+                                
+                                <!-- Seals & Signatures Block -->
+                                <div class="row align-items-center mt-5 pt-3">
+                                    <!-- Left Info Block -->
+                                    <div class="col-sm-4 text-center text-sm-start mb-4 mb-sm-0">
+                                        <div class="small text-muted mb-1" style="font-size: 0.8rem;">
+                                            <span class="fw-bold text-uppercase d-block mb-1">Certificate No</span>
+                                            <code class="text-dark fw-bold" style="font-size: 0.9rem;">{{ certificate.certificate_number }}</code>
+                                        </div>
+                                        <div class="small text-muted mt-3" style="font-size: 0.8rem;">
+                                            <span class="fw-bold text-uppercase d-block mb-1">Issue Date</span>
+                                            <span class="text-dark fw-bold" style="font-size: 0.9rem;">{{ certificate.issue_date|date:"F d, Y" }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Golden Seal -->
+                                    <div class="col-sm-4 text-center mb-4 mb-sm-0">
+                                        <div class="cert-seal-box">
+                                            <div class="cert-gold-seal">
+                                                <i class="fa-solid fa-medal"></i>
+                                                Official<br>Certified<br>NGO Seal
+                                            </div>
+                                            <div class="cert-ribbon-left"></div>
+                                            <div class="cert-ribbon-right"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Right Signature Block -->
+                                    <div class="col-sm-4 text-center text-sm-end">
+                                        <div class="d-inline-block text-center">
+                                            <p class="cert-signature-name">Prashant Shukla</p>
+                                            <div style="border-top: 1.5px dashed #aaa; width: 150px; margin: 5px auto;"></div>
+                                            <span class="cert-signature-title">Founder & President</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Detailed Passport Registry Card -->
+                            <div class="card card-custom border-0 p-4 p-md-5 shadow-sm bg-white rounded-4 mb-5">
+                                <h5 class="fw-bold text-dark mb-4 border-bottom pb-2"><i class="fa-solid fa-list-check me-2 text-primary"></i>Registry Metadata Details</h5>
+                                <div class="row g-4 text-start">
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Volunteer Name</span>
+                                        <strong class="text-dark">{{ certificate.volunteer.get_full_name }}</strong>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Volunteer Username/ID</span>
+                                        <strong class="text-dark">{{ certificate.volunteer.volunteer_profile.volunteer_id|default:certificate.volunteer.username }}</strong>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Campaign Drive</span>
+                                        <strong class="text-dark">{{ certificate.event.name }}</strong>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Location Coordinates</span>
+                                        <strong class="text-dark">{{ certificate.event.location }}</strong>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Total Hours Credited</span>
+                                        <strong class="text-success">{{ certificate.total_hours }} Hours</strong>
+                                    </div>
+                                    <div class="col-sm-6 col-md-4">
+                                        <span class="text-muted small d-block">Verification Registry Code</span>
+                                        <code class="text-dark fw-bold" style="letter-spacing: 1px;">{{ certificate.verification_code }}</code>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-5 d-flex flex-wrap gap-3 justify-content-center">
+                                    <a href="{% url 'certificates:download_certificate' certificate.pk %}" class="btn btn-primary-np rounded-pill px-5 py-3 fw-bold text-uppercase tracking-wide shadow-sm hover-grow">
+                                        <i class="fa-solid fa-file-pdf me-2 text-danger"></i>Download Official PDF
+                                    </a>
+                                    <button class="btn btn-outline-secondary rounded-pill px-4 py-3 fw-bold" id="shareCertBtn" data-url="{{ request.build_absolute_uri }}">
+                                        <i class="fa-solid fa-share-nodes me-2"></i>Share Registry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Invalid Certificate Results -->
+                        <div class="card card-custom border-0 p-4 p-md-5 shadow-lg bg-white rounded-4 text-center reveal-element mb-5 animate-fade-in">
+                            <div class="alert verification-fail-alert rounded-4 p-4 mb-4 shadow-sm d-flex align-items-center gap-3">
+                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center pulse-glow-cross" style="width: 48px; height: 48px; flex-shrink: 0;">
+                                    <i class="fa-solid fa-xmark fs-5"></i>
+                                </div>
+                                <div class="text-start">
+                                    <h5 class="fw-bold mb-1">Record Not Found</h5>
+                                    <p class="mb-0 small opacity-90">The code <strong class="bg-white px-2 py-0.5 rounded border-danger" style="font-family: monospace; letter-spacing: 0.5px;">"{{ code }}"</strong> could not be verified in our registry.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-warning border-0 bg-warning-subtle text-dark rounded-4 p-4 text-start mx-auto mt-4" style="max-width: 550px;">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-triangle-exclamation me-2 text-warning fs-5"></i>Potential Reasons for Verification Failure:</h6>
+                                <ul class="mb-0 small d-flex flex-column gap-2" style="line-height: 1.6;">
+                                    <li><strong>Incorrect Code:</strong> Please double-check for typos, case sensitivity, or hyphen spacing.</li>
+                                    <li><strong>Unissued Document:</strong> The certificate is not issued or recognized by NayePankh Foundation.</li>
+                                    <li><strong>Legacy Cert:</strong> The certificate was issued prior to our online database integration.</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4">
+                                <a href="{% url 'dashboard:contact' %}" class="btn btn-outline-secondary rounded-pill px-4 py-2">Contact Support for Verification Assistance</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const shareBtn = document.getElementById("shareCertBtn");
+    if (shareBtn) {
+        shareBtn.addEventListener("click", function() {
+            const shareUrl = this.getAttribute("data-url");
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fa-solid fa-check me-2 text-success"></i> Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error("Failed to copy link: ", err);
+            });
+        });
+    }
+});
+</script>
+{% endblock %}
